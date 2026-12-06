@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>نمونهٔ محصول نظرسنجی — زبان کاغذی</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=Vazirmatn:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #faf7f0;
+        --paper-deep: #f3eee1;
+        --ink: #1c1a17;
+        --ink-soft: #4a463e;
+        --saffron: #b45309;
+        --saffron-deep: #8f4207;
+        --red: #9b2c2c;
+        --hairline: #d8d2c4;
+        --hairline-strong: #b9b09a;
+        --serif: "Noto Naskh Arabic", "Vazirmatn", serif;
+        --sans: "Vazirmatn", Tahoma, sans-serif;
+        /* one spacing scale for the whole document (multiples of 4/8) */
+        --gap-section: 72px;
+        --gap-block: 28px;
+        --gap-panel: 20px;
+      }
+      * { box-sizing: border-box; border-radius: 0 !important; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--paper-deep);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.9;
+      }
+      /* faint paper grain: two crossing hairline weaves */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          repeating-linear-gradient(0deg, rgba(28, 26, 23, 0.016) 0 1px, transparent 1px 5px),
+          repeating-linear-gradient(90deg, rgba(28, 26, 23, 0.016) 0 1px, transparent 1px 5px);
+      }
+      .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px 80px; position: relative; }
+
+      /* ---------- intro ---------- */
+      .doc-kicker {
+        display: flex; align-items: baseline; gap: 14px;
+        font-size: 13px; font-weight: 700; letter-spacing: 0;
+        color: var(--saffron);
+      }
+      .doc-kicker::after { content: ""; flex: 1; border-top: 1px solid var(--hairline-strong); }
+      h1.doc-title {
+        font-family: var(--serif);
+        font-size: clamp(34px, 6vw, 52px);
+        font-weight: 700;
+        line-height: 1.35;
+        margin: 14px 0 10px;
+      }
+      .doc-lede { max-width: 640px; color: var(--ink-soft); margin: 0 0 8px; font-size: 16.5px; }
+      .doc-meta {
+        display: flex; flex-wrap: wrap; gap: 0;
+        border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hairline);
+        margin-top: 22px;
+      }
+      .doc-meta div { padding: 12px 20px; border-left: 1px solid var(--hairline); }
+      .doc-meta div:first-child { padding-right: 0; }
+      .doc-meta div:last-child { border-left: none; }
+      .doc-meta dt { font-size: 12px; color: var(--ink-soft); margin: 0; }
+      .doc-meta dd { margin: 0; font-weight: 700; font-size: 15px; }
+
+      /* ---------- specimen frame ---------- */
+      .spec-head {
+        display: flex; align-items: baseline; gap: 20px;
+        margin: var(--gap-section) 0 0;
+      }
+      .spec-num {
+        font-family: var(--sans);
+        font-size: clamp(88px, 15vw, 136px);
+        font-weight: 800;
+        line-height: 0.9;
+        color: var(--saffron);
+        flex: none;
+      }
+      .spec-head h2 {
+        font-family: var(--serif);
+        font-size: clamp(24px, 4vw, 32px);
+        font-weight: 700;
+        margin: 0;
+        line-height: 1.5;
+      }
+      .spec-head p { margin: 2px 0 0; color: var(--ink-soft); font-size: 14.5px; }
+      .sheet {
+        background: var(--paper);
+        border: 1px solid var(--hairline-strong);
+        box-shadow: 6px 6px 0 rgba(28, 26, 23, 0.08);
+        margin-top: 24px;
+        padding: clamp(24px, 5vw, 48px);
+      }
+
+      /* survey masthead inside each sheet */
+      .masthead {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 12px;
+      }
+      .masthead .brand { font-family: var(--serif); font-weight: 700; font-size: 19px; }
+      .masthead .brand span { color: var(--saffron); }
+      .masthead .survey-name { font-size: 13.5px; color: var(--ink-soft); text-align: left; }
+
+      /* ---------- question sheet ---------- */
+      .q-progress { margin: 24px 0 4px; display: flex; justify-content: space-between; align-items: baseline; font-size: 13.5px; color: var(--ink-soft); }
+      .q-progress strong { color: var(--ink); font-size: 15px; }
+      .q-track { height: 3px; background: var(--hairline); margin-top: 6px; }
+      .q-track i { display: block; height: 100%; width: 55.5%; background: var(--saffron); }
+      .q-body { display: flex; gap: clamp(16px, 4vw, 34px); margin-top: 28px; }
+      .q-num {
+        font-family: var(--sans);
+        font-size: clamp(64px, 12vw, 110px);
+        font-weight: 800;
+        line-height: 0.95;
+        color: var(--paper);
+        -webkit-text-stroke: 1.5px var(--ink);
+        flex: none;
+      }
+      .q-main { flex: 1; min-width: 0; }
+      .q-title {
+        font-family: var(--serif);
+        font-size: clamp(22px, 4.4vw, 30px);
+        font-weight: 700;
+        line-height: 1.7;
+        margin: 4px 0 6px;
+      }
+      .q-hint { color: var(--ink-soft); font-size: 14px; margin: 0 0 20px; }
+      .options { display: grid; gap: 0; border-top: 1px solid var(--hairline); }
+      .opt {
+        display: flex; align-items: center; gap: 14px;
+        width: 100%;
+        background: transparent;
+        border: none; border-bottom: 1px solid var(--hairline);
+        padding: 15px 10px;
+        font-family: var(--sans); font-size: 16.5px; font-weight: 500;
+        color: var(--ink); text-align: right; cursor: pointer;
+        min-height: 56px;
+      }
+      .opt:hover { background: var(--paper-deep); }
+      .opt:focus-visible { outline: 2px solid var(--saffron); outline-offset: -2px; }
+      .opt .box {
+        flex: none; width: 20px; height: 20px;
+        border: 1.5px solid var(--ink);
+        display: grid; place-items: center;
+        background: var(--paper);
+      }
+      .opt .box::after {
+        content: ""; width: 10px; height: 10px; background: var(--saffron);
+        transform: scale(0); transition: transform 0.15s ease;
+      }
+      .opt .letter { font-family: var(--serif); font-weight: 700; color: var(--ink-soft); font-size: 15px; flex: none; width: 18px; }
+      .opt[aria-checked="true"] { background: #f6ecd9; font-weight: 700; }
+      .opt[aria-checked="true"] .box::after { transform: scale(1); }
+      .opt[aria-checked="true"] .letter { color: var(--saffron); }
+
+      .q-foot { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+      .status {
+        display: none;
+        align-items: center; gap: 10px;
+        border: 1.5px solid var(--saffron);
+        background: #f6ecd9;
+        padding: 10px 16px;
+        font-weight: 700; font-size: 15.5px;
+      }
+      .status.show { display: inline-flex; }
+      .status .tick {
+        width: 22px; height: 22px; flex: none;
+        background: var(--saffron); color: var(--paper);
+        display: grid; place-items: center; font-size: 14px; line-height: 1;
+      }
+      .status small { display: block; font-weight: 400; color: var(--ink-soft); font-size: 13px; }
+      .q-note { font-size: 13px; color: var(--ink-soft); }
+
+      /* ---------- results sheet ---------- */
+      .badge-sample {
+        display: inline-block;
+        border: 1.5px solid var(--red); color: var(--red);
+        font-weight: 700; font-size: 13px;
+        padding: 3px 10px;
+      }
+      .res-top { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-top: 24px; }
+      .res-count { font-size: 17px; font-weight: 500; color: var(--ink-soft); }
+      .res-count b { font-family: var(--sans); font-weight: 800; color: var(--saffron); font-size: 38px; }
+      .mode-switch { display: inline-flex; flex: none; border: 1.5px solid var(--ink); }
+      .mode-switch button {
+        border: none; background: transparent; cursor: pointer;
+        font-family: var(--sans); font-size: 14px; font-weight: 700;
+        padding: 10px 16px; min-height: 44px; color: var(--ink);
+        white-space: nowrap;
+      }
+      .mode-switch button + button { border-right: 1.5px solid var(--ink); }
+      .mode-switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+      .mode-switch button:focus-visible { outline: 2px solid var(--saffron); outline-offset: 2px; }
+
+      .bars { margin-top: 28px; display: grid; gap: 22px; }
+      .bar-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: baseline; }
+      .bar-label { font-size: 16px; font-weight: 500; }
+      .bar-pct { font-family: var(--sans); font-weight: 800; font-size: 30px; line-height: 1; }
+      .bar-track { grid-column: 1 / -1; height: 16px; background: var(--paper-deep); border: 1px solid var(--hairline); }
+      .bar-fill { height: 100%; background: var(--ink); }
+      .bar-row.top .bar-label { font-weight: 800; }
+      .bar-row.top .bar-pct { color: var(--saffron); }
+      .bar-row.top .bar-fill { background: var(--saffron); }
+
+      /* live display mode: bold blocks, huge numerals, readable from across the hall */
+      .sheet.live { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+      .sheet.live .masthead { border-bottom-color: var(--paper); }
+      .sheet.live .masthead .survey-name, .sheet.live .q-hint { color: #cfc8b8; }
+      .sheet.live .masthead .brand span { color: #e08a2e; }
+      .sheet.live .badge-sample { border-color: #e08a2e; color: #e08a2e; }
+      .sheet.live .res-count b { color: #e08a2e; }
+      .sheet.live .mode-switch { border-color: var(--paper); }
+      .sheet.live .mode-switch button { color: var(--paper); }
+      .sheet.live .mode-switch button + button { border-right-color: var(--paper); }
+      .sheet.live .mode-switch button[aria-pressed="true"] { background: var(--saffron); }
+      .sheet.live .bars { gap: 14px; margin-top: 30px; }
+      .sheet.live .bar-row {
+        display: flex; align-items: center; gap: 18px;
+        background: #2a2721; border: 1px solid #45403a;
+        padding: 14px 18px;
+      }
+      .sheet.live .bar-track { display: none; }
+      .sheet.live .bar-label { font-size: clamp(17px, 3.4vw, 24px); font-weight: 700; flex: 1; }
+      .sheet.live .bar-pct { font-size: clamp(44px, 9vw, 76px); }
+      .sheet.live .bar-row.top { background: var(--saffron); border-color: var(--saffron); color: var(--paper); }
+      .sheet.live .bar-row.top .bar-pct { color: var(--paper); }
+      .sheet.live .q-title { color: var(--paper); }
+
+      /* ---------- results: second row — key indicators ---------- */
+      .kpi-row {
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        border: 1px solid var(--hairline-strong);
+        margin-top: var(--gap-block);
+      }
+      .kpi { padding: 20px 22px; border-left: 1px solid var(--hairline); }
+      .kpi:last-child { border-left: none; }
+      .kpi-label { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink-soft); }
+      .kpi-num { display: block; font-family: var(--sans); font-weight: 800; font-size: clamp(38px, 6vw, 50px); line-height: 1.3; color: var(--ink); }
+      .kpi-num.live-num { color: var(--saffron); }
+      .kpi-sub { display: block; font-size: 13px; color: var(--ink-soft); }
+
+      /* ---------- results: demographic panels ---------- */
+      .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-panel); margin-top: var(--gap-panel); }
+      .demo-panel { border: 1px solid var(--hairline-strong); padding: 20px 22px 22px; }
+      .demo-head { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--hairline); padding-bottom: 12px; margin-bottom: 16px; }
+      .demo-head .d-num {
+        font-family: var(--sans); font-weight: 800; font-size: 32px; line-height: 1;
+        color: var(--paper); -webkit-text-stroke: 1.5px var(--ink); flex: none;
+      }
+      .demo-head h4 { font-family: var(--serif); font-size: 20px; font-weight: 700; margin: 0; flex: 1; }
+      .demo-head .d-tag { font-size: 12px; color: var(--ink-soft); border: 1px solid var(--hairline-strong); padding: 2px 8px; flex: none; }
+      .demo-rows { display: grid; gap: 14px; }
+      .demo-row { display: grid; grid-template-columns: 1fr auto; gap: 3px 14px; align-items: baseline; }
+      .demo-label { font-size: 15px; font-weight: 500; }
+      .demo-pct { font-family: var(--sans); font-weight: 800; font-size: 21px; line-height: 1; }
+      .demo-track { grid-column: 1 / -1; height: 11px; background: var(--paper-deep); border: 1px solid var(--hairline); }
+      .demo-fill { height: 100%; background: var(--ink); }
+      .demo-row.top .demo-label { font-weight: 800; }
+      .demo-row.top .demo-pct { color: var(--saffron); }
+      .demo-row.top .demo-fill { background: var(--saffron); }
+
+      /* ---------- results: participation trend + key finding ---------- */
+      .insight-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--gap-panel); margin-top: var(--gap-panel); }
+      .trend-panel, .finding-panel { border: 1px solid var(--hairline-strong); padding: 20px 22px 22px; }
+      .panel-title { font-family: var(--serif); font-size: 19px; font-weight: 700; margin: 0 0 2px; }
+      .panel-sub { font-size: 13px; color: var(--ink-soft); margin: 0 0 18px; }
+      .trend { display: flex; align-items: flex-end; gap: 10px; height: 118px; border-bottom: 2px solid var(--ink); padding: 0 2px; }
+      .trend .t-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; min-width: 0; }
+      .trend .t-bar { width: 100%; max-width: 34px; background: var(--ink); }
+      .trend .t-val { font-family: var(--sans); font-weight: 800; font-size: 15px; line-height: 1; }
+      .trend .t-col.peak .t-bar { background: var(--saffron); }
+      .trend .t-col.peak .t-val { color: var(--saffron); }
+      .trend-labels { display: flex; gap: 10px; padding: 8px 2px 0; }
+      .trend-labels span { flex: 1; text-align: center; font-size: 12.5px; color: var(--ink-soft); }
+      .finding-panel p.finding { font-size: 17.5px; line-height: 2; margin: 0; }
+      .finding-panel p.finding b { font-family: var(--sans); font-weight: 800; color: var(--saffron); font-size: 23px; }
+      .finding-note { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--hairline); font-size: 13.5px; color: var(--ink-soft); }
+
+      /* live mode: second-row panels become bold blocks too */
+      .sheet.live .kpi-row { border-color: #45403a; }
+      .sheet.live .kpi { border-left-color: #45403a; background: #2a2721; }
+      .sheet.live .kpi-label, .sheet.live .kpi-sub, .sheet.live .panel-sub,
+      .sheet.live .trend-labels span, .sheet.live .finding-note { color: #cfc8b8; }
+      .sheet.live .kpi-num { color: var(--paper); font-size: clamp(44px, 7vw, 60px); }
+      .sheet.live .kpi-num.live-num { color: #e08a2e; }
+      .sheet.live .demo-panel, .sheet.live .trend-panel, .sheet.live .finding-panel { background: #2a2721; border-color: #45403a; }
+      .sheet.live .demo-head { border-bottom-color: #45403a; }
+      .sheet.live .demo-head .d-num { -webkit-text-stroke-color: var(--paper); }
+      .sheet.live .demo-head .d-tag { border-color: #45403a; color: #cfc8b8; }
+      .sheet.live .demo-track { background: #1c1a17; border-color: #45403a; }
+      .sheet.live .demo-fill { background: var(--paper); }
+      .sheet.live .demo-row.top .demo-fill { background: var(--saffron); }
+      .sheet.live .demo-row.top .demo-pct { color: #e08a2e; }
+      .sheet.live .demo-pct { font-size: 26px; }
+      .sheet.live .demo-label { font-size: 17px; }
+      .sheet.live .trend { border-bottom-color: var(--paper); }
+      .sheet.live .trend .t-bar { background: var(--paper); }
+      .sheet.live .trend .t-col.peak .t-bar { background: var(--saffron); }
+      .sheet.live .trend .t-col.peak .t-val { color: #e08a2e; }
+      .sheet.live .finding-panel p.finding b { color: #e08a2e; }
+      .sheet.live .finding-note { border-top-color: #45403a; }
+
+      /* ---------- correction prompt ---------- */
+      .prompt-box { border: 1.5px solid var(--ink); background: var(--paper); margin-top: 24px; box-shadow: 6px 6px 0 rgba(28, 26, 23, 0.08); }
+      .prompt-head {
+        display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+        border-bottom: 1px solid var(--hairline); background: var(--paper-deep); padding: 12px 18px;
+      }
+      .prompt-head strong { font-size: 15px; }
+      .copy-btn {
+        border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper);
+        font-family: var(--sans); font-weight: 700; font-size: 14px;
+        padding: 10px 18px; min-height: 44px; cursor: pointer;
+      }
+      .copy-btn:focus-visible { outline: 2px solid var(--saffron); outline-offset: 2px; }
+      .prompt-text {
+        margin: 0; padding: 20px 22px;
+        font-family: var(--sans); font-size: 14.5px; line-height: 2.05;
+        white-space: pre-wrap; word-break: break-word;
+      }
+
+      /* ---------- tokens ---------- */
+      .tokens { margin-top: 24px; border: 1px solid var(--hairline-strong); background: var(--paper); }
+      .tokens h3 {
+        margin: 0; padding: 10px 16px;
+        font-size: 13px; font-weight: 800;
+        border-bottom: 1px solid var(--hairline);
+        background: var(--paper-deep);
+      }
+      .token-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+      .token { padding: 14px 16px; border-left: 1px solid var(--hairline); }
+      .token:last-child { border-left: none; }
+      .token .t-name { font-size: 12.5px; color: var(--ink-soft); margin-bottom: 6px; }
+      .token .t-val { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+      .swatch { width: 18px; height: 18px; flex: none; border: 1px solid var(--hairline-strong); }
+      .token code { direction: ltr; font-family: ui-monospace, monospace; font-size: 13px; font-weight: 400; color: var(--ink-soft); }
+
+      footer.doc-foot {
+        margin-top: var(--gap-section); padding-top: 16px;
+        border-top: 2px solid var(--ink);
+        display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between;
+        font-size: 13.5px; color: var(--ink-soft);
+      }
+
+      @media (max-width: 560px) {
+        .q-body { flex-direction: column; gap: 6px; }
+        .q-num { font-size: 64px; }
+        .token { border-left: none; border-bottom: 1px solid var(--hairline); }
+        .token:last-child { border-bottom: none; }
+        .doc-meta div { border-left: none; padding: 10px 0; }
+        .kpi-row { grid-template-columns: 1fr; }
+        .kpi { border-left: none; border-bottom: 1px solid var(--hairline); }
+        .kpi:last-child { border-bottom: none; }
+        .demo-grid, .insight-grid { grid-template-columns: 1fr; }
+        .mode-switch button { padding: 10px 12px; font-size: 13.5px; }
+        .spec-head { gap: 14px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bar-fill, .opt .box::after { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ======= معرفی زبان ======= -->
+      <header>
+        <div class="doc-kicker">سند زبان طراحی — محصول نظرسنجی</div>
+        <h1 class="doc-title">«کاغذی و پژوهشی»</h1>
+        <p class="doc-lede">
+          زبانی برگرفته از صفحهٔ چاپیِ پژوهش: کاغذ کرم، جوهر مشکی، و یک لهجهٔ واحدِ زعفرانی.
+          در این زبان داده قهرمان است، نه دکور؛ هیچ گوشه‌ای گرد نیست، هیچ سایهٔ رنگی‌ای وجود ندارد
+          و هر جداسازی با خط مویین انجام می‌شود تا خروجی، از فرم نظرسنجی تا نمایشگر سالن،
+          مثل یک سند پژوهشی خوانا و معتبر بماند.
+        </p>
+        <dl class="doc-meta">
+          <div><dt>محصول</dt><dd>محصول نظرسنجی — نظرسنجی و تحلیل نگرش</dd></div>
+          <div><dt>نمونهٔ محتوایی</dt><dd>نظرسنجی نمونهٔ «ابزارهای کاری»</dd></div>
+          <div><dt>صفحات نمونه</dt><dd>۲ صفحه: سؤال و نتایج زنده + پرامپت اصلاحی</dd></div>
+        </dl>
+      </header>
+
+      <!-- ======= نمونهٔ ۱: صفحهٔ سؤال ======= -->
+      <div class="spec-head">
+        <div class="spec-num">۰۱</div>
+        <div>
+          <h2>صفحهٔ سؤال</h2>
+          <p>فرم پاسخ‌گویی — یک سؤال در هر صفحه، شمارهٔ سؤال درشت و خوانا، گزینه‌ها در ردیف‌های جداشده با خط مویین.</p>
+        </div>
+      </div>
+
+      <section class="sheet" aria-label="نمونهٔ صفحهٔ سؤال">
+        <div class="masthead">
+          <div class="brand">محصول<span> نظرسنجی</span></div>
+          <div class="survey-name">نظرسنجی نمونهٔ «ابزارهای کاری»<br />نگرش و تجربهٔ کاربران در انتخاب ابزار</div>
+        </div>
+
+        <div class="q-progress">
+          <span><strong>سؤال ۵ از ۹</strong> — بخش معیارهای انتخاب</span>
+          <span>پاسخ به این سؤال الزامی است</span>
+        </div>
+        <div class="q-track"><i></i></div>
+
+        <div class="q-body">
+          <div class="q-num" aria-hidden="true">۵</div>
+          <div class="q-main">
+            <h3 class="q-title">مهم‌ترین معیار شما در انتخاب یک ابزار کاری جدید چیست؟</h3>
+            <p class="q-hint">لطفاً یک گزینه را انتخاب فرمایید.</p>
+
+            <div class="options" role="radiogroup" aria-label="گزینه‌های سؤال ۵" id="options">
+              <button type="button" class="opt" role="radio" aria-checked="false" data-value="سادگی استفاده">
+                <span class="box" aria-hidden="true"></span><span class="letter">الف</span>سادگی استفاده
+              </button>
+              <button type="button" class="opt" role="radio" aria-checked="false" data-value="دقت و درستی نتایج">
+                <span class="box" aria-hidden="true"></span><span class="letter">ب</span>دقت و درستی نتایج
+              </button>
+              <button type="button" class="opt" role="radio" aria-checked="false" data-value="قیمت">
+                <span class="box" aria-hidden="true"></span><span class="letter">پ</span>قیمت
+              </button>
+              <button type="button" class="opt" role="radio" aria-checked="false" data-value="پشتیبانی">
+                <span class="box" aria-hidden="true"></span><span class="letter">ت</span>پشتیبانی
+              </button>
+              <button type="button" class="opt" role="radio" aria-checked="false" data-value="امنیت داده‌ها">
+                <span class="box" aria-hidden="true"></span><span class="letter">ث</span>امنیت داده‌ها
+              </button>
+              <button type="button" class="opt" role="radio" aria-checked="false" data-value="سرعت">
+                <span class="box" aria-hidden="true"></span><span class="letter">ج</span>سرعت
+              </button>
+              <button type="button" class="opt" role="radio" aria-checked="false" data-value="معیاری ندارم">
+                <span class="box" aria-hidden="true"></span><span class="letter">چ</span>معیاری ندارم
+              </button>
+            </div>
+
+            <div class="q-foot">
+              <div class="status" id="status" role="status">
+                <span class="tick" aria-hidden="true">✓</span>
+                <span>ثبت شد<small id="statusDetail">پاسخ شما با موفقیت ثبت شد.</small></span>
+              </div>
+              <span class="q-note">پاسخ‌ها بدون نام ثبت می‌شوند و تنها در مجموع آماری گزارش خواهند شد.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="tokens" aria-label="توکن‌های زبان در صفحهٔ سؤال">
+        <h3>توکن‌های زبان — صفحهٔ سؤال</h3>
+        <div class="token-grid">
+          <div class="token"><div class="t-name">سطح / کاغذ</div><div class="t-val"><span class="swatch" style="background:#FAF7F0"></span>کرم <code>#FAF7F0</code></div></div>
+          <div class="token"><div class="t-name">متن / جوهر</div><div class="t-val"><span class="swatch" style="background:#1C1A17"></span>جوهر <code>#1C1A17</code></div></div>
+          <div class="token"><div class="t-name">لهجه / انتخاب و تأیید</div><div class="t-val"><span class="swatch" style="background:#B45309"></span>زعفرانی <code>#B45309</code></div></div>
+          <div class="token"><div class="t-name">جداساز / خط مویین</div><div class="t-val"><span class="swatch" style="background:#D8D2C4"></span>مویین <code>#D8D2C4</code></div></div>
+          <div class="token"><div class="t-name">تیتر / قلم</div><div class="t-val">نسخ (Noto Naskh Arabic)</div></div>
+          <div class="token"><div class="t-name">متن / قلم</div><div class="t-val">وزیرمتن (Vazirmatn)</div></div>
+          <div class="token"><div class="t-name">شعاع گوشه</div><div class="t-val">۰ — بدون گوشهٔ گرد</div></div>
+          <div class="token"><div class="t-name">موتیف</div><div class="t-val">شمارهٔ بخش درشتِ توخالی + خط مویین</div></div>
+        </div>
+      </div>
+
+      <!-- ======= نمونهٔ ۲: نتایج زنده ======= -->
+      <div class="spec-head">
+        <div class="spec-num">۰۲</div>
+        <div>
+          <h2>نتایج زنده</h2>
+          <p>همان سؤال، در لحظهٔ نمایش — میله‌های جوهری، برجسته‌سازی زعفرانی فقط برای عددهای زنده، و ردیف دومِ شاخص‌های کلیدی، پنل‌های جمعیت‌شناختی، روند مشارکت و مهم‌ترین یافته تا صفحه تمام نما را پر کند؛ به‌همراه حالت «نمایش زنده» برای خوانایی از فاصلهٔ دور.</p>
+        </div>
+      </div>
+
+      <section class="sheet" id="resultsSheet" aria-label="نمونهٔ صفحهٔ نتایج زنده">
+        <div class="masthead">
+          <div class="brand">محصول<span> نظرسنجی</span></div>
+          <div class="survey-name">نتایج زندهٔ نظرسنجی نمونهٔ «ابزارهای کاری»</div>
+        </div>
+
+        <div class="res-top">
+          <span class="badge-sample">دادهٔ نمونه — برای نمایش زبان طراحی</span>
+          <div class="mode-switch" role="group" aria-label="حالت نمایش نتایج">
+            <button type="button" id="modeNormal" aria-pressed="true">نمایش معمولی</button>
+            <button type="button" id="modeLive" aria-pressed="false">نمایش زنده (از دور)</button>
+          </div>
+        </div>
+
+        <div class="q-body" style="margin-top:28px">
+          <div class="q-num" aria-hidden="true">۵</div>
+          <div class="q-main">
+            <h3 class="q-title">مهم‌ترین معیار شما در انتخاب یک ابزار کاری جدید چیست؟</h3>
+            <p class="res-count">مجموع پاسخ‌ها: <b>۱۴۸</b> پاسخ</p>
+          </div>
+        </div>
+
+        <div class="bars" id="bars">
+          <div class="bar-row top">
+            <span class="bar-label">سادگی استفاده</span><span class="bar-pct">۲۸٪</span>
+            <div class="bar-track"><div class="bar-fill" style="width:28%"></div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">دقت و درستی نتایج</span><span class="bar-pct">۲۲٪</span>
+            <div class="bar-track"><div class="bar-fill" style="width:22%"></div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">قیمت</span><span class="bar-pct">۱۸٪</span>
+            <div class="bar-track"><div class="bar-fill" style="width:18%"></div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">پشتیبانی</span><span class="bar-pct">۱۲٪</span>
+            <div class="bar-track"><div class="bar-fill" style="width:12%"></div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">امنیت داده‌ها</span><span class="bar-pct">۹٪</span>
+            <div class="bar-track"><div class="bar-fill" style="width:9%"></div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">سرعت</span><span class="bar-pct">۷٪</span>
+            <div class="bar-track"><div class="bar-fill" style="width:7%"></div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">معیاری ندارم</span><span class="bar-pct">۴٪</span>
+            <div class="bar-track"><div class="bar-fill" style="width:4%"></div></div>
+          </div>
+        </div>
+
+        <div class="kpi-row" aria-label="شاخص‌های کلیدی نظرسنجی">
+          <div class="kpi">
+            <span class="kpi-label">مجموع پاسخ‌ها</span>
+            <span class="kpi-num live-num">۱۴۸</span>
+            <span class="kpi-sub">پاسخ ثبت‌شده تا این لحظه — عدد زنده و متغیر</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">میانگین پاسخ در هر فرم</span>
+            <span class="kpi-num">۱۰٫۲</span>
+            <span class="kpi-sub">سؤال پاسخ‌داده‌شده از مجموع ۱۱ سؤال</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">تعداد سؤالات</span>
+            <span class="kpi-num">۹</span>
+            <span class="kpi-sub">شامل ۲ سؤال جمعیت‌شناختی</span>
+          </div>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo-panel">
+            <div class="demo-head"><span class="d-num" aria-hidden="true">۱</span><h4>سطح تحصیلات</h4><span class="d-tag">تک‌گزینه‌ای</span></div>
+            <div class="demo-rows">
+              <div class="demo-row"><span class="demo-label">زیر دیپلم</span><span class="demo-pct">۰٪</span><div class="demo-track"><div class="demo-fill" style="width:0%"></div></div></div>
+              <div class="demo-row"><span class="demo-label">دیپلم</span><span class="demo-pct">۳٪</span><div class="demo-track"><div class="demo-fill" style="width:3%"></div></div></div>
+              <div class="demo-row"><span class="demo-label">کاردانی</span><span class="demo-pct">۳٪</span><div class="demo-track"><div class="demo-fill" style="width:3%"></div></div></div>
+              <div class="demo-row"><span class="demo-label">کارشناسی</span><span class="demo-pct">۱۵٪</span><div class="demo-track"><div class="demo-fill" style="width:15%"></div></div></div>
+              <div class="demo-row"><span class="demo-label">کارشناسی ارشد</span><span class="demo-pct">۳۰٪</span><div class="demo-track"><div class="demo-fill" style="width:30%"></div></div></div>
+              <div class="demo-row top"><span class="demo-label">دکترا و بالاتر</span><span class="demo-pct">۴۹٪</span><div class="demo-track"><div class="demo-fill" style="width:49%"></div></div></div>
+            </div>
+          </div>
+          <div class="demo-panel">
+            <div class="demo-head"><span class="d-num" aria-hidden="true">۲</span><h4>گروه سنی</h4><span class="d-tag">تک‌گزینه‌ای</span></div>
+            <div class="demo-rows">
+              <div class="demo-row"><span class="demo-label">زیر ۱۸ سال</span><span class="demo-pct">۰٪</span><div class="demo-track"><div class="demo-fill" style="width:0%"></div></div></div>
+              <div class="demo-row"><span class="demo-label">۱۸ تا ۲۴ سال</span><span class="demo-pct">۱۲٪</span><div class="demo-track"><div class="demo-fill" style="width:12%"></div></div></div>
+              <div class="demo-row"><span class="demo-label">۲۵ تا ۳۴ سال</span><span class="demo-pct">۲۱٪</span><div class="demo-track"><div class="demo-fill" style="width:21%"></div></div></div>
+              <div class="demo-row"><span class="demo-label">۳۵ تا ۴۴ سال</span><span class="demo-pct">۲۱٪</span><div class="demo-track"><div class="demo-fill" style="width:21%"></div></div></div>
+              <div class="demo-row top"><span class="demo-label">۴۵ تا ۵۴ سال</span><span class="demo-pct">۳۳٪</span><div class="demo-track"><div class="demo-fill" style="width:33%"></div></div></div>
+              <div class="demo-row"><span class="demo-label">۵۵ سال و بالاتر</span><span class="demo-pct">۱۲٪</span><div class="demo-track"><div class="demo-fill" style="width:12%"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-grid">
+          <div class="trend-panel">
+            <h4 class="panel-title">روند مشارکت</h4>
+            <p class="panel-sub">تعداد پاسخ‌های ثبت‌شده در هر ساعت — امروز</p>
+            <div class="trend" aria-hidden="true">
+              <div class="t-col"><span class="t-val">۶</span><div class="t-bar" style="height:16px"></div></div>
+              <div class="t-col"><span class="t-val">۱۴</span><div class="t-bar" style="height:38px"></div></div>
+              <div class="t-col"><span class="t-val">۲۳</span><div class="t-bar" style="height:62px"></div></div>
+              <div class="t-col peak"><span class="t-val">۳۱</span><div class="t-bar" style="height:84px"></div></div>
+              <div class="t-col"><span class="t-val">۲۷</span><div class="t-bar" style="height:73px"></div></div>
+              <div class="t-col"><span class="t-val">۱۹</span><div class="t-bar" style="height:51px"></div></div>
+              <div class="t-col"><span class="t-val">۱۷</span><div class="t-bar" style="height:46px"></div></div>
+              <div class="t-col"><span class="t-val">۱۱</span><div class="t-bar" style="height:30px"></div></div>
+            </div>
+            <div class="trend-labels" aria-hidden="true"><span>۹</span><span>۱۰</span><span>۱۱</span><span>۱۲</span><span>۱۳</span><span>۱۴</span><span>۱۵</span><span>۱۶</span></div>
+          </div>
+          <div class="finding-panel">
+            <h4 class="panel-title">مهم‌ترین یافته</h4>
+            <p class="panel-sub">خوانش زنده از مجموع ۱۴۸ پاسخ</p>
+            <p class="finding">مهم‌ترین معیار، «سادگی استفاده» با <b>۲۸٪</b> است؛ در حالی که <b>۴۹٪</b> پاسخ‌دهندگان تحصیلات دکترا و بالاتر دارند — مخاطب متخصص است، اما سادگی استفاده را بر هر چیز دیگر ترجیح می‌دهد.</p>
+            <div class="finding-note">هر دو عدد از دادهٔ زندهٔ همین صفحه خوانده می‌شوند و با ثبت پاسخ تازه به‌روز خواهند شد.</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="tokens" aria-label="توکن‌های زبان در صفحهٔ نتایج">
+        <h3>توکن‌های زبان — صفحهٔ نتایج زنده</h3>
+        <div class="token-grid">
+          <div class="token"><div class="t-name">میلهٔ داده</div><div class="t-val"><span class="swatch" style="background:#1C1A17"></span>جوهری <code>#1C1A17</code></div></div>
+          <div class="token"><div class="t-name">برجسته‌سازی رتبهٔ نخست</div><div class="t-val"><span class="swatch" style="background:#B45309"></span>زعفرانی <code>#B45309</code></div></div>
+          <div class="token"><div class="t-name">هشدار / برچسب نمونه</div><div class="t-val"><span class="swatch" style="background:#9B2C2C"></span>قرمز ملایم <code>#9B2C2C</code></div></div>
+          <div class="token"><div class="t-name">اعداد درشت / قلم</div><div class="t-val">وزیرمتن ExtraBold ‏(۸۰۰) — درصدها، مجموع پاسخ‌ها و شاخص‌ها؛ در نمایش زنده تا ۷۶px</div></div>
+          <div class="token"><div class="t-name">میلهٔ جمعیت‌شناختی</div><div class="t-val">۱۱px ضخامت، در پنل‌های دوقلوی هم‌اندازه</div></div>
+          <div class="token"><div class="t-name">عدد ثابت (تعداد سؤالات)</div><div class="t-val">جوهر، بدون بلوک زعفرانی — زعفرانی فقط برای اعداد زنده</div></div>
+          <div class="token"><div class="t-name">فاصلهٔ استاندارد</div><div class="t-val">۲۴px بین پنل‌ها، ۲۸px بین بلوک‌های صفحه، ۷۲px بین بخش‌ها</div></div>
+          <div class="token"><div class="t-name">شعاع گوشه</div><div class="t-val">۰ — میله‌ها و بلوک‌ها کاملاً چهارگوش</div></div>
+          <div class="token"><div class="t-name">موتیف</div><div class="t-val">میلهٔ جوهری + بلوک زعفرانیِ رتبهٔ نخست</div></div>
+        </div>
+      </div>
+
+      <!-- ======= نمونهٔ ۳: پرامپت اصلاحی ======= -->
+      <div class="spec-head">
+        <div class="spec-num">۰۳</div>
+        <div>
+          <h2>پرامپت اصلاحی برای ایجنت برنامه‌نویس</h2>
+          <p>متن آمادهٔ ارسال — همان هفت اصلاحی که روی این نمونه اعمال شده، برای پیاده‌سازی در نسخهٔ اصلی محصول نظرسنجی.</p>
+        </div>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <strong>پرامپت اصلاحی — نمایش زندهٔ محصول نظرسنجی</strong>
+          <button type="button" class="copy-btn" id="copyPrompt">کپی پرامپت</button>
+        </div>
+        <pre class="prompt-text" id="promptText">پرامپت اصلاحی — نمایش زندهٔ محصول نظرسنجی (زبان «کاغذی و پژوهشی»)
+
+توکن‌ها بدون تغییر بمانند: کاغذ کرم #FAF7F0، جوهر #1C1A17، زعفرانی #B45309، قرمز ملایم #9B2C2C، خط مویین #D8D2C4. گوشهٔ گرد در هیچ عنصری نباشد (border-radius: 0). تیترها با Noto Naskh Arabic Bold و متن با Vazirmatn. فایل فونت‌ها را کنار پروژه self-host و با @font-face لود کن؛ برای فونت به CDN گوگل تکیه نکن.
+
+۱) فضای خالی: صفحهٔ نتایج زنده نباید نیمه‌خالی بماند. یک ردیف دوم اضافه کن: نوار شاخص‌های کلیدی، دو پنل جمعیت‌شناختی (سطح تحصیلات و گروه سنی) و «روند مشارکت» یا «مهم‌ترین یافته»، تا محتوا کل نما را پر کند.
+۲) رنگ زعفرانی فقط برای عددهای زنده و متغیر است: مجموع پاسخ‌ها و درصد گزینهٔ نخست هر پنل. دادهٔ ثابت مثل «تعداد سؤالات: ۹» با رنگ جوهر بماند و هیچ بلوک یا پس‌زمینهٔ زعفرانی نگیرد.
+۳) همهٔ اعداد درشت — مجموع پاسخ‌ها، شاخص‌های کلیدی و درصدها — با Vazirmatn ExtraBold (font-weight: 800) باشند؛ برای عدد از فونت نسخ استفاده نکن.
+۴) میله‌های جمعیت‌شناختی ۱۰ تا ۱۲ پیکسل ضخامت داشته باشند؛ پنل‌ها بزرگ‌تر و درصدهای داخل پنل‌ها حداقل ۲۰ پیکسل باشند.
+۵) دکمه‌های «جدول» و «حالت سالن» نباید بریده شوند؛ ارتفاع کل چیدمان باید در ارتفاع صفحه جا شود — اگر لازم شد محتوا را فشرده کن، نه اینکه دکمه‌ها از نما بیرون بزنند.
+۶) شمارهٔ بخش‌ها (۰۱، ۰۲) درشت باشند (حداقل ۹۶ پیکسل، Vazirmatn ExtraBold) و جزئی از دکور صفحه حساب شوند، نه یک برچسب کوچک.
+۷) فاصله‌ها را یکدست کن: یک مقیاس واحد (مضرب ۸) برای فاصلهٔ سربرگ تا محتوا، فاصلهٔ بین پنل‌ها (۲۴ پیکسل)، فاصلهٔ داخلی کارت‌ها (۲۰ تا ۲۴ پیکسل) و فاصلهٔ دور دکمه‌ها. هیچ ناحیه‌ای از صفحه نه تنگ باشد نه خالیِ بی‌دلیل.</pre>
+      </div>
+
+      <footer class="doc-foot">
+        <span>زبان «کاغذی و پژوهشی» — نسخهٔ ۱٫۱، پیش‌نویس برای بازبینی</span>
+        <span>محصول نظرسنجی · سند داخلی</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        // --- Question page: single-choice selection with «ثبت شد» status ---
+        var options = Array.prototype.slice.call(document.querySelectorAll(".opt"));
+        var status = document.getElementById("status");
+        var statusDetail = document.getElementById("statusDetail");
+
+        function select(opt) {
+          options.forEach(function (o) { o.setAttribute("aria-checked", "false"); });
+          opt.setAttribute("aria-checked", "true");
+          statusDetail.textContent = "«" + opt.getAttribute("data-value") + "» — پاسخ شما با موفقیت ثبت شد.";
+          status.classList.add("show");
+        }
+        options.forEach(function (opt, i) {
+          opt.addEventListener("click", function () { select(opt); });
+          opt.addEventListener("keydown", function (e) {
+            var next = null;
+            if (e.key === "ArrowDown" || e.key === "ArrowLeft") next = options[(i + 1) % options.length];
+            if (e.key === "ArrowUp" || e.key === "ArrowRight") next = options[(i - 1 + options.length) % options.length];
+            if (next) { e.preventDefault(); next.focus(); select(next); }
+          });
+        });
+
+        // --- Live display mode toggle ---
+        var sheet = document.getElementById("resultsSheet");
+        var btnNormal = document.getElementById("modeNormal");
+        var btnLive = document.getElementById("modeLive");
+        function setMode(live) {
+          sheet.classList.toggle("live", live);
+          btnNormal.setAttribute("aria-pressed", String(!live));
+          btnLive.setAttribute("aria-pressed", String(live));
+        }
+        btnNormal.addEventListener("click", function () { setMode(false); });
+        btnLive.addEventListener("click", function () { setMode(true); });
+
+        // --- Copy the correction prompt for the developer agent ---
+        var copyBtn = document.getElementById("copyPrompt");
+        var promptText = document.getElementById("promptText");
+        copyBtn.addEventListener("click", function () {
+          var original = "کپی پرامپت";
+          function done() {
+            copyBtn.textContent = "کپی شد ✓";
+            setTimeout(function () { copyBtn.textContent = original; }, 2200);
+          }
+          function fallback() {
+            var range = document.createRange();
+            range.selectNodeContents(promptText);
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+            copyBtn.textContent = "متن انتخاب شد — کپی کنید";
+            setTimeout(function () { copyBtn.textContent = original; }, 2200);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(promptText.textContent).then(done, fallback);
+          } else {
+            fallback();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
