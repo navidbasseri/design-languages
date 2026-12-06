@@ -60,6 +60,7 @@
     --line:#CBBd97;
     --line-soft:#DCD0AC;
     --muted:#4E5A4C;
+    --error:#9B2C2C;         /* قرمز خطا — فقط برای حالت خطای فیلد */
     --on-dark:#F1EAD2;
     color-scheme:light;
   }
@@ -407,6 +408,102 @@
   .footer-in{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
   .footer-in p{color:var(--muted);font-size:.88rem}
 
+
+  /* ---------- پنجرهٔ گفت‌وگو ---------- */
+  :focus-visible{outline:2px solid var(--garden);outline-offset:2px}
+  .dialog-demo{position:relative;border:2px solid var(--line);background:var(--surface-2)}
+  .dialog-backdrop{
+    background:rgba(15,61,34,.72);
+    padding:40px 20px;display:flex;justify-content:center;
+  }
+  .dialog-panel{
+    position:relative;background:var(--surface);
+    border:2px solid var(--garden-dark);border-radius:0;
+    max-width:520px;width:100%;padding:26px 28px 24px;
+    color:var(--ink);
+  }
+  .dialog-close{
+    position:absolute;top:12px;inset-inline-end:12px;
+    width:44px;height:44px;flex:0 0 auto;
+    background:transparent;border:2px solid var(--sand-cube-edge);border-radius:0;
+    color:var(--garden-dark);font-size:1.35rem;line-height:1;font-weight:700;
+    display:grid;place-items:center;cursor:pointer;padding:0;
+  }
+  .dialog-close:hover{border-color:var(--garden);color:var(--garden);background:var(--sand-cube)}
+  .dialog-panel h3{font-size:1.25rem;font-weight:800;color:var(--garden-dark);padding-inline-end:52px}
+  .dialog-meta{margin-top:12px;display:grid;gap:6px;font-size:.95rem}
+  .dialog-meta div{display:flex;gap:10px;align-items:baseline}
+  .dialog-meta b{color:var(--garden-dark);font-weight:700;flex:0 0 auto}
+  .dialog-panel > p.desc{margin-top:12px;color:var(--muted);font-size:.95rem}
+  .dialog-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+  .dialog-note{padding:12px 16px;font-size:.88rem;color:var(--muted);border-top:2px solid var(--line)}
+
+  /* ---------- سربرگ و پاصفحهٔ نمایشی ---------- */
+  .demo-bar{background:var(--garden-dark);color:var(--on-dark);border-bottom:4px solid var(--garden)}
+  .demo-bar-in{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 18px}
+  .demo-brand{font-weight:800;font-size:1.05rem;color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+  .demo-bar nav{margin-inline-start:auto}
+  .demo-bar nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px}
+  .demo-bar nav a{
+    display:inline-flex;align-items:center;min-height:44px;
+    padding:8px 13px;text-decoration:none;font-weight:500;font-size:.95rem;
+    color:#F1EAD2;border:2px solid transparent;
+  }
+  .demo-bar nav a:hover{border-color:#3E6B4C;color:#fff}
+  .demo-bar nav a.active{background:var(--garden);color:#fff}
+  .demo-footer{background:var(--garden-dark);color:var(--on-dark);padding:20px 18px;border-top:4px solid var(--garden)}
+  .demo-footer nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px}
+  .demo-footer nav a{
+    display:inline-flex;align-items:center;min-height:44px;
+    padding:8px 13px;text-decoration:none;font-weight:500;font-size:.95rem;
+    color:#F1EAD2;border:2px solid transparent;
+  }
+  .demo-footer nav a:hover{border-color:#3E6B4C;color:#fff}
+  .demo-footer nav a.active{background:var(--garden);color:#fff}
+  .demo-footer p{color:#CFC49E;font-size:.88rem;margin-top:12px}
+  .mobile-demo{max-width:360px;border:2px solid var(--line);margin:18px auto 0}
+  .mobile-demo .demo-bar-in{flex-direction:column;align-items:stretch;gap:8px}
+  .mobile-demo .demo-bar nav{margin-inline-start:0}
+  .mobile-demo .demo-bar nav ul{flex-direction:column;gap:2px}
+  .mobile-demo .demo-bar nav a{justify-content:flex-start;width:100%}
+  .demo-caption{font-size:.88rem;color:var(--muted);margin-top:10px}
+
+  /* ---------- فیلد متنی ---------- */
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field-cell{border:2px solid var(--line);background:var(--surface);padding:20px}
+  .field-cell > b{display:block;margin-bottom:14px;font-size:.97rem}
+  .field-cell > b span{color:var(--muted);font-weight:500;font-size:.85rem}
+  .field label{display:block;font-weight:700;margin-bottom:8px;color:var(--garden-dark)}
+  .field input{
+    width:100%;padding:10px 14px;font-family:inherit;font-size:1rem;line-height:1.7;
+    color:var(--ink);background:var(--surface);
+    border:2px solid var(--sand-cube-edge);border-radius:0;min-height:3rem;
+  }
+  .field input::placeholder{color:var(--muted)}
+  .field input:focus{outline:2px solid var(--garden);outline-offset:2px;border-color:var(--garden)}
+  .field.is-focused input{border-color:var(--garden);outline:2px solid var(--garden);outline-offset:2px}
+  .field .helper{font-size:.85rem;color:var(--muted);margin-top:6px}
+  .field.error input{border-color:#9B2C2C}
+  .field.error input:focus{outline-color:#9B2C2C;border-color:#9B2C2C}
+  .field .error-msg{color:#9B2C2C;font-size:.88rem;font-weight:700;margin-top:6px}
+
+  /* ---------- اعلان تأیید ---------- */
+  .toast-stage{position:relative;min-height:170px;background:var(--surface-2);border:2px solid var(--line)}
+  .toast-stage .stage-label{
+    position:absolute;top:12px;inset-inline-start:14px;
+    font-size:.82rem;color:var(--muted);
+  }
+  .toast{
+    position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
+    background:var(--garden-dark);color:#fff;
+    border:2px solid var(--garden);border-radius:0;
+    display:flex;align-items:center;gap:12px;
+    padding:12px 22px;min-height:52px;max-width:calc(100% - 32px);
+  }
+  .toast .t-check{color:var(--pool);flex:0 0 auto;display:grid;place-items:center}
+  .toast b{font-weight:700;font-size:1rem;white-space:nowrap}
+  .toast span{font-size:.88rem;color:#DCE5CB}
+
   /* ---------- موبایل ---------- */
   @media (max-width:980px){
     .plan-grid{display:flex;flex-direction:column;gap:16px}
@@ -429,6 +526,14 @@
     .swatches{grid-template-columns:1fr 1fr}
     .ceremony .naskh{font-size:1.6rem;line-height:2}
     nav.main{margin-inline-start:0}
+    .field-grid{grid-template-columns:1fr}
+    .dialog-panel{padding:22px 18px 20px}
+    .demo-bar-in{flex-direction:column;align-items:stretch;gap:8px}
+    .demo-bar nav{margin-inline-start:0}
+    .demo-bar nav ul{flex-direction:column}
+    .demo-bar nav a{justify-content:flex-start}
+    .toast{padding:10px 16px}
+    .toast span{display:none}
   }
 </style>
 </head>
@@ -450,13 +555,13 @@
       </span>
       <span>
         <span class="brand-name">مجموعهٔ نمونه</span><br />
-        <span class="brand-sub">از ایده تا محصول — از سال ۱۹۵۹</span>
+        <span class="brand-sub">از سال ۱۹۵۹</span>
       </span>
     </a>
     <nav class="main" aria-label="ناوبری اصلی">
       <ul>
         <li><a href="#maarefi" class="active">معرفی مجموعهٔ نمونه</a></li>
-        <li><a href="#marhale">مسیر ایده تا محصول</a></li>
+        <li><a href="#marhale">مسیر چهار مرحله</a></li>
         <li><a href="#token">زبان طراحی</a></li>
       </ul>
     </nav>
@@ -476,7 +581,7 @@
         چیدمان این صفحه بر همان پلان استوار است؛ چهار بلوکِ کامل و مستقل، گردِ یک مرکزِ سبز و زنده.
       </p>
       <div class="intro-actions">
-        <a class="btn btn-solid" href="#marhale">مسیر ایده تا محصول را ببینید</a>
+        <a class="btn btn-solid" href="#marhale">مسیر چهار مرحله را ببینید</a>
         <a class="btn btn-sand" href="#token">با زبان «چهار مکعب» آشنا شوید</a>
       </div>
     </div>
@@ -706,11 +811,11 @@
       <div class="type-rows">
         <div class="type-row">
           <div class="lbl"><b>تیتر — وزیرمتن ExtraBold</b><span>Vazirmatn ۸۰۰ / ۹۰۰</span></div>
-          <p class="sample-h">از ایده تا محصول، در چهار مکعب</p>
+          <p class="sample-h">ایده، پژوهش، توسعه، محصول — در چهار مکعب</p>
         </div>
         <div class="type-row">
           <div class="lbl"><b>متن — وزیرمتن</b><span>Vazirmatn ۴۰۰ / ۵۰۰</span></div>
-          <p class="sample-b">مجموعهٔ نمونه، پژوهشگران و فناوران را در سراسر مسیر ایده تا محصول همراهی و حمایت می‌کند و ارقام در سراسر صفحه فارسی نوشته می‌شوند: ۱۹۵۹، ۷ کمپوس، ۴ مرحله.</p>
+          <p class="sample-b">مجموعهٔ نمونه، پژوهشگران و فناوران را در سراسر مسیر چهار مرحله همراهی و حمایت می‌کند و ارقام در سراسر صفحه فارسی نوشته می‌شوند: ۱۹۵۹، ۷ کمپوس، ۴ مرحله.</p>
         </div>
         <div class="type-row">
           <div class="lbl"><b>تشریفات — نسخ</b><span>فقط برای لحظه‌های تشریفاتی و سربرگ‌های رسمی</span></div>
@@ -812,6 +917,155 @@
           <a class="btn btn-sand" href="#marhale">مشاهدهٔ مسیر مأموریت</a>
           <p>برای کنش دوم؛ خط دورِ ماسه‌ایِ تیره بر زمینهٔ روشن که در حالت شناور، بدنهٔ ماسه‌ای مکعب را می‌گیرد.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= پنجرهٔ گفت‌وگو ================= -->
+  <section class="tokens" id="dialogSection" style="padding-top:20px">
+    <div class="sec-head">
+      <div>
+        <h2>پنجرهٔ گفت‌وگو</h2>
+        <p>پنجره‌ای روی پرده‌ای تیره از سبز تیره؛ پنل آن همان کارت زبان است — سطح روشن، قاب ۲ پیکسلی سبز تیره، گوشه‌های مربع — و در هر پنجره فقط یک کنش اصلی قرار می‌گیرد.</p>
+      </div>
+      <span class="sec-tag">نمایش ایستا — بدون جاوااسکریپت</span>
+    </div>
+    <div class="dialog-demo" role="dialog" aria-modal="false" aria-labelledby="dialogTitle">
+      <div class="dialog-backdrop">
+        <div class="dialog-panel">
+          <button class="dialog-close" type="button" aria-label="بستن پنجره">×</button>
+          <h3 id="dialogTitle">نشست ماهانهٔ مجموعه</h3>
+          <div class="dialog-meta">
+            <div><b>تاریخ:</b><span>شنبه ۲۱ آذر، ساعت ۱۰:۰۰</span></div>
+            <div><b>مکان:</b><span>تالار اصلی</span></div>
+          </div>
+          <p class="desc">در این نشست، تازه‌ترین کارهای واحدهای مجموعه مرور می‌شود و برنامهٔ ماه آینده اعلام می‌گردد.</p>
+          <div class="dialog-actions">
+            <a class="btn btn-solid" href="#dialogSection">ثبت‌نام</a>
+            <a class="btn btn-sand" href="#dialogSection">بستن</a>
+          </div>
+        </div>
+      </div>
+      <p class="dialog-note">در کاربرد واقعی، پردهٔ تیره تمام صفحه را می‌پوشاند و پنجره در میان آن می‌نشیند؛ این‌جا برای نمایش، پرده در یک قاب نمایشی آمده است.</p>
+    </div>
+  </section>
+
+  <!-- ================= سربرگ و پاصفحه ================= -->
+  <section class="tokens" id="headerFooterSection" style="padding-top:20px">
+    <div class="sec-head">
+      <div>
+        <h2>سربرگ و پاصفحه</h2>
+        <p>نوار سربرگ و پاصفحه هر دو سبز تیره‌اند؛ پیوند فعال با زمینهٔ سبز باغ و متن سفید مشخص می‌شود، درست مانند قاعدهٔ ناوبری سربرگ اصلی همین صفحه.</p>
+      </div>
+      <span class="sec-tag">نوار تیره — سبز تیره</span>
+    </div>
+    <div class="demo-bar">
+      <div class="demo-bar-in">
+        <a class="demo-brand" href="#headerFooterSection">مجموعهٔ نمونه</a>
+        <nav aria-label="ناوبری نمایشی">
+          <ul>
+            <li><a href="#headerFooterSection" class="active">خانه</a></li>
+            <li><a href="#headerFooterSection">پژوهش</a></li>
+            <li><a href="#headerFooterSection">توسعه</a></li>
+            <li><a href="#headerFooterSection">ایده</a></li>
+            <li><a href="#headerFooterSection">پشتیبانی</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <div class="demo-footer" style="margin-top:18px">
+      <nav aria-label="ناوبری پاصفحهٔ نمایشی">
+        <ul>
+          <li><a href="#headerFooterSection" class="active">خانه</a></li>
+          <li><a href="#headerFooterSection">پژوهش</a></li>
+          <li><a href="#headerFooterSection">توسعه</a></li>
+          <li><a href="#headerFooterSection">ایده</a></li>
+          <li><a href="#headerFooterSection">پشتیبانی</a></li>
+        </ul>
+      </nav>
+      <p>مجموعهٔ نمونه — چهار مرحله، یک مسیر؛ تمامی حقوق برای مجموعهٔ نمونه محفوظ است.</p>
+    </div>
+    <p class="demo-caption">چیدمان موبایل — در نمایشگر باریک، پیوندهای ناوبری زیر نام مجموعه، ستونی چیده می‌شوند:</p>
+    <div class="mobile-demo">
+      <div class="demo-bar">
+        <div class="demo-bar-in">
+          <a class="demo-brand" href="#headerFooterSection">مجموعهٔ نمونه</a>
+          <nav aria-label="ناوبری نمایشی موبایل">
+            <ul>
+              <li><a href="#headerFooterSection" class="active">خانه</a></li>
+              <li><a href="#headerFooterSection">پژوهش</a></li>
+              <li><a href="#headerFooterSection">توسعه</a></li>
+              <li><a href="#headerFooterSection">ایده</a></li>
+              <li><a href="#headerFooterSection">پشتیبانی</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= فیلد متنی ================= -->
+  <section class="tokens" id="textFieldSection" style="padding-top:20px">
+    <div class="sec-head">
+      <div>
+        <h2>فیلد متنی — جست‌وجو در سایت</h2>
+        <p>برچسب بالای فیلد می‌نشیند؛ قاب فیلد ۲ پیکسلی است و در حالت تمرکز سبز باغ می‌شود؛ خطا با قاب قرمز ملایم و پیام خطا نشان داده می‌شود.</p>
+      </div>
+      <span class="sec-tag">برچسب، تمرکز، خطا</span>
+    </div>
+    <div class="field-grid">
+      <div class="field-cell">
+        <b>حالت عادی</b>
+        <div class="field">
+          <label for="siteSearch">جست‌وجو در سایت</label>
+          <input id="siteSearch" type="search" placeholder="عبارت موردنظر را بنویسید…" />
+          <p class="helper">برای نمونه: نشست ماهانه، واحد پژوهش، تالار اصلی</p>
+        </div>
+      </div>
+      <div class="field-cell">
+        <b>حالت تمرکز <span>— قاب سبز باغ و حلقهٔ تمرکز</span></b>
+        <div class="field is-focused">
+          <label for="siteSearchFocus">جست‌وجو در سایت</label>
+          <input id="siteSearchFocus" type="search" placeholder="عبارت موردنظر را بنویسید…" value="نشست ماهانه" />
+          <p class="helper">هنگام تایپ، قاب فیلد سبز باغ می‌شود و حلقهٔ تمرکز ۲ پیکسلی دیده می‌شود.</p>
+        </div>
+      </div>
+      <div class="field-cell">
+        <b>حالت خطا <span>— قاب قرمز و پیام خطا</span></b>
+        <div class="field error">
+          <label for="siteSearchError">جست‌وجو در سایت</label>
+          <input id="siteSearchError" type="search" placeholder="عبارت موردنظر را بنویسید…" aria-invalid="true" aria-describedby="siteSearchErrorMsg" />
+          <p class="error-msg" id="siteSearchErrorMsg">عبارت جست‌وجو نمی‌تواند خالی باشد.</p>
+        </div>
+      </div>
+      <div class="field-cell">
+        <b>راهنما <span>— متن راهنما زیر فیلد</span></b>
+        <div class="field">
+          <label for="siteSearchHelp">جست‌وجو در سایت</label>
+          <input id="siteSearchHelp" type="search" placeholder="عبارت موردنظر را بنویسید…" />
+          <p class="helper">نتیجه‌ها از میان صفحه‌های مجموعهٔ نمونه جست‌وجو می‌شوند.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= اعلان تأیید ================= -->
+  <section class="tokens" id="toastSection" style="padding-top:20px">
+    <div class="sec-head">
+      <div>
+        <h2>اعلان تأیید — «ثبت شد»</h2>
+        <p>اعلان تأیید در پایین و وسط صفحه می‌نشیند، سبز تیره است با متن سفید و علامت تأیید آبیِ حوض؛ پس از حدود سه ثانیه خودبه‌خود محو می‌شود.</p>
+      </div>
+      <span class="sec-tag">پایین و وسط صفحه — حدود ۳ ثانیه</span>
+    </div>
+    <div class="toast-stage">
+      <span class="stage-label">قاب نمایشی صفحه — اعلان در پایین و وسط می‌نشیند</span>
+      <div class="toast" role="status">
+        <span class="t-check" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12.5l5 5L20 6.5"/></svg>
+        </span>
+        <b>ثبت شد</b>
+        <span>درخواست شما با موفقیت ثبت شد.</span>
       </div>
     </div>
   </section>

@@ -387,6 +387,102 @@
         font-size: 13.5px; color: var(--ink-soft);
       }
 
+      /* ---------- dialog ---------- */
+      .dialog-stage {
+        position: relative;
+        min-height: 380px;
+        border: 1px solid var(--hairline-strong);
+        background: var(--paper-deep);
+        overflow: hidden;
+      }
+      .dialog-backdrop {
+        position: absolute; inset: 0;
+        background: rgba(28, 26, 23, 0.55);
+        display: flex; align-items: center; justify-content: center;
+        padding: 24px;
+      }
+      .dialog {
+        background: var(--paper);
+        border: 1px solid var(--hairline-strong);
+        box-shadow: 6px 6px 0 rgba(28, 26, 23, 0.18);
+        width: min(460px, 100%);
+        padding: 24px;
+      }
+      .dialog-head { display: flex; align-items: flex-start; gap: 16px; }
+      .dialog-num {
+        font-family: var(--sans); font-weight: 800; font-size: 32px; line-height: 1;
+        color: var(--paper); -webkit-text-stroke: 1.5px var(--ink); flex: none;
+      }
+      .dialog-title { font-family: var(--serif); font-size: 22px; font-weight: 700; margin: 0; flex: 1; line-height: 1.6; }
+      .dialog-close {
+        flex: none; width: 44px; height: 44px;
+        border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+        font-family: var(--sans); font-size: 22px; line-height: 1; cursor: pointer;
+      }
+      .dialog-close:hover { background: var(--paper-deep); }
+      .dialog-body { margin: 16px 0 24px; color: var(--ink-soft); font-size: 16px; }
+      .dialog-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+      .btn-primary, .btn-secondary {
+        font-family: var(--sans); font-weight: 700; font-size: 15px;
+        padding: 10px 20px; min-height: 44px; cursor: pointer;
+      }
+      .btn-primary { background: var(--saffron); color: #ffffff; border: 1.5px solid var(--saffron); }
+      .btn-primary:hover { background: var(--saffron-deep); border-color: var(--saffron-deep); }
+      .btn-secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+      .btn-secondary:hover { background: var(--paper-deep); }
+      .btn-primary:focus-visible, .btn-secondary:focus-visible, .dialog-close:focus-visible {
+        outline: 2px solid var(--saffron); outline-offset: 2px;
+      }
+
+      /* ---------- text field ---------- */
+      .field { margin-bottom: 32px; }
+      .field:last-child { margin-bottom: 0; }
+      .field > label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+      .field textarea {
+        display: block; width: 100%;
+        background: var(--paper); border: 1.5px solid var(--ink);
+        padding: 12px 14px; min-height: 120px; resize: vertical;
+        font-family: var(--sans); font-size: 16px; line-height: 1.9; color: var(--ink);
+      }
+      .field textarea::placeholder { color: var(--ink-soft); }
+      .field textarea:focus, .field textarea.is-focused {
+        outline: none; border-color: var(--saffron);
+        box-shadow: 0 0 0 1px var(--saffron);
+      }
+      .field textarea:focus-visible { outline: 2px solid var(--saffron); outline-offset: 2px; }
+      .field-helper { font-size: 13.5px; color: var(--ink-soft); margin: 8px 0 0; }
+      .field.error textarea { border-color: var(--red); box-shadow: none; }
+      .field-error {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 13.5px; font-weight: 700; color: var(--red); margin: 8px 0 0;
+      }
+      .field-error .err-mark {
+        flex: none; width: 20px; height: 20px;
+        background: var(--red); color: var(--paper);
+        display: grid; place-items: center; font-size: 14px; line-height: 1; font-weight: 800;
+      }
+
+      /* ---------- confirmation toast ---------- */
+      .toast-stage {
+        position: relative;
+        min-height: 220px;
+        border: 1px solid var(--hairline-strong);
+        background: var(--paper-deep);
+      }
+      .toast {
+        position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+        background: var(--ink); color: var(--paper);
+        display: flex; align-items: center; gap: 10px;
+        padding: 12px 20px; min-height: 48px;
+        font-weight: 700; font-size: 15.5px; white-space: nowrap;
+        box-shadow: 4px 4px 0 rgba(28, 26, 23, 0.15);
+      }
+      .toast .tick {
+        width: 22px; height: 22px; flex: none;
+        background: var(--saffron); color: var(--paper);
+        display: grid; place-items: center; font-size: 14px; line-height: 1;
+      }
+
       @media (max-width: 560px) {
         .q-body { flex-direction: column; gap: 6px; }
         .q-num { font-size: 64px; }
@@ -399,6 +495,10 @@
         .demo-grid, .insight-grid { grid-template-columns: 1fr; }
         .mode-switch button { padding: 10px 12px; font-size: 13.5px; }
         .spec-head { gap: 14px; }
+        .dialog { padding: 20px; }
+        .dialog-stage { min-height: 420px; }
+        .dialog-actions .btn-primary, .dialog-actions .btn-secondary { flex: 1; }
+        .toast { white-space: normal; max-width: calc(100% - 32px); text-align: center; justify-content: center; }
       }
       @media (prefers-reduced-motion: reduce) {
         .bar-fill, .opt .box::after { transition: none; }
@@ -421,7 +521,7 @@
         <dl class="doc-meta">
           <div><dt>محصول</dt><dd>محصول نظرسنجی — نظرسنجی و تحلیل نگرش</dd></div>
           <div><dt>نمونهٔ محتوایی</dt><dd>نظرسنجی نمونهٔ «ابزارهای کاری»</dd></div>
-          <div><dt>صفحات نمونه</dt><dd>۲ صفحه: سؤال و نتایج زنده + پرامپت اصلاحی</dd></div>
+          <div><dt>صفحات نمونه</dt><dd>۶ بخش: سؤال، نتایج زنده، پرامپت اصلاحی، پنجرهٔ گفت‌وگو، فیلد متنی و اعلان تأیید</dd></div>
         </dl>
       </header>
 
@@ -671,6 +771,83 @@
 ۵) دکمه‌های «جدول» و «حالت سالن» نباید بریده شوند؛ ارتفاع کل چیدمان باید در ارتفاع صفحه جا شود — اگر لازم شد محتوا را فشرده کن، نه اینکه دکمه‌ها از نما بیرون بزنند.
 ۶) شمارهٔ بخش‌ها (۰۱، ۰۲) درشت باشند (حداقل ۹۶ پیکسل، Vazirmatn ExtraBold) و جزئی از دکور صفحه حساب شوند، نه یک برچسب کوچک.
 ۷) فاصله‌ها را یکدست کن: یک مقیاس واحد (مضرب ۸) برای فاصلهٔ سربرگ تا محتوا، فاصلهٔ بین پنل‌ها (۲۴ پیکسل)، فاصلهٔ داخلی کارت‌ها (۲۰ تا ۲۴ پیکسل) و فاصلهٔ دور دکمه‌ها. هیچ ناحیه‌ای از صفحه نه تنگ باشد نه خالیِ بی‌دلیل.</pre>
+      </div>
+
+      <!-- ======= نمونهٔ ۴: پنجرهٔ گفت‌وگو ======= -->
+      <div id="dialogSection">
+        <div class="spec-head">
+          <div class="spec-num">۰۴</div>
+          <div>
+            <h2>پنجرهٔ گفت‌وگو</h2>
+            <p>تأیید یک اقدام نهایی — پس‌زمینهٔ تیره‌شده، پنل کاغذی با شمارهٔ بخش و تنها یک اقدام اصلی؛ دکمهٔ بستن در گوشهٔ پنل.</p>
+          </div>
+        </div>
+
+        <section class="sheet" aria-label="نمونهٔ پنجرهٔ گفت‌وگو">
+          <div class="dialog-stage">
+            <div class="dialog-backdrop">
+              <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+                <div class="dialog-head">
+                  <span class="dialog-num" aria-hidden="true">۴</span>
+                  <h3 class="dialog-title" id="dialogTitle">ثبت نهایی پاسخ‌ها</h3>
+                  <button type="button" class="dialog-close" aria-label="بستن پنجره">×</button>
+                </div>
+                <p class="dialog-body">آیا از ثبت نهایی پاسخ‌ها مطمئن هستید؟ پس از ثبت نهایی، پاسخ‌ها دیگر قابل تغییر نیستند.</p>
+                <div class="dialog-actions">
+                  <button type="button" class="btn-primary">بله، ثبت شود</button>
+                  <button type="button" class="btn-secondary">بازگشت</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="q-note" style="margin-top:16px">نمایش ثابت برای مستندسازی؛ در محصول واقعی، پنجره روی محتوای صفحه باز می‌شود و با دکمهٔ «بازگشت» یا دکمهٔ بستن، بدون ثبت، بسته می‌شود.</p>
+        </section>
+      </div>
+
+      <!-- ======= نمونهٔ ۵: فیلد متنی ======= -->
+      <div id="textFieldSection">
+        <div class="spec-head">
+          <div class="spec-num">۰۵</div>
+          <div>
+            <h2>فیلد متنی</h2>
+            <p>پاسخ باز — برچسب بالای فیلد، وضعیت تمرکز با خط زعفرانی و وضعیت خطا با خط قرمز ملایم و پیام خطا.</p>
+          </div>
+        </div>
+
+        <section class="sheet" aria-label="نمونهٔ فیلد متنی">
+          <div class="field">
+            <label for="suggestion">پیشنهاد شما</label>
+            <textarea id="suggestion" class="is-focused" rows="4" placeholder="پیشنهاد خود را بنویسید…"></textarea>
+            <p class="field-helper">اختیاری است.</p>
+          </div>
+          <div class="field error">
+            <label for="suggestionError">پیشنهاد شما — وضعیت خطا</label>
+            <textarea id="suggestionError" rows="3" aria-invalid="true" aria-describedby="suggestionErr">خوب بود</textarea>
+            <p class="field-error" id="suggestionErr"><span class="err-mark" aria-hidden="true">!</span>پیشنهاد باید حداقل ۱۰ نویسه باشد.</p>
+          </div>
+          <p class="q-note" style="margin-top:16px">وضعیت تمرکز در فیلد نخست به‌صورت ثابت نمایش داده شده است؛ در استفادهٔ واقعی، با قرار گرفتن نشانگر در فیلد، خط آن زعفرانی می‌شود.</p>
+        </section>
+      </div>
+
+      <!-- ======= نمونهٔ ۶: اعلان تأیید ======= -->
+      <div id="toastSection">
+        <div class="spec-head">
+          <div class="spec-num">۰۶</div>
+          <div>
+            <h2>اعلان تأیید</h2>
+            <p>وضعیت «ثبت شد» به‌صورت اعلان — پس‌زمینهٔ جوهری، متن کاغذی و تیک زعفرانی؛ پایین و وسط صفحه، با محو خودکار پس از حدود ۳ ثانیه.</p>
+          </div>
+        </div>
+
+        <section class="sheet" aria-label="نمونهٔ اعلان تأیید">
+          <div class="toast-stage">
+            <div class="toast" role="status">
+              <span class="tick" aria-hidden="true">✓</span>
+              <span>ثبت شد</span>
+            </div>
+          </div>
+          <p class="q-note" style="margin-top:16px">نمایش ثابت برای مستندسازی؛ در محصول واقعی این اعلان پس از ثبت موفق ظاهر می‌شود و پس از حدود ۳ ثانیه به‌خودی‌خود محو می‌شود.</p>
+        </section>
       </div>
 
       <footer class="doc-foot">
