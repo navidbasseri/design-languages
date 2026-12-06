@@ -90,6 +90,8 @@
 - **اعداد:** در سراسر صفحه فارسی نوشته می‌شوند.
 - **فونت‌ها:** به‌صورت داخلی (woff2) در کنار فایل‌ها میزبانی می‌شوند؛ بدون CDN.
 
+فایل‌های مستقل فونت‌های این زبان در [`fonts/`](./fonts/) آمده‌اند (راهنما: [`fonts/README.md`](./fonts/README.md))؛ نمونه: [`fonts/specimen.png`](./fonts/specimen.png).
+
 </details>
 
 <details>
@@ -107,12 +109,12 @@
 
 | آیکون | نام | کاربرد |
 |---|---|---|
-| ![پژوهش](../icons/four-cubes/research-flask.svg) | پژوهش | مرحلهٔ پژوهش؛ ارجاع به آزمایش و مشاهده |
-| ![توسعه و استقرار](../icons/four-cubes/development-building.svg) | توسعه و استقرار | مرحلهٔ توسعه؛ ساختمان و استقرار |
-| ![ایده — فعال](../icons/four-cubes/idea-trophy.svg) | ایده — فعال | مرحلهٔ ایده؛ در حالت فعال (آبیِ حوض) |
-| ![پشتیبانی — فعال](../icons/four-cubes/support-shield-check.svg) | پشتیبانی — فعال | حمایت و تضمین؛ در حالت فعال (آبیِ حوض) |
+| ![پژوهش](./icons/research-flask.svg) | پژوهش | مرحلهٔ پژوهش؛ ارجاع به آزمایش و مشاهده |
+| ![توسعه و استقرار](./icons/development-building.svg) | توسعه و استقرار | مرحلهٔ توسعه؛ ساختمان و استقرار |
+| ![ایده — فعال](./icons/idea-trophy.svg) | ایده — فعال | مرحلهٔ ایده؛ در حالت فعال (آبیِ حوض) |
+| ![پشتیبانی — فعال](./icons/support-shield-check.svg) | پشتیبانی — فعال | حمایت و تضمین؛ در حالت فعال (آبیِ حوض) |
 
-فایل‌های مستقل آیکون‌ها: [`../icons/four-cubes/`](../icons/four-cubes/) — راهنما: [`../icons/README.md`](../icons/README.md).
+فایل‌های مستقل آیکون‌های این زبان در [`icons/`](./icons/) آمده‌اند (راهنما: [`icons/README.md`](./icons/README.md))؛ پیش‌نمایش: [`icons/preview.png`](./icons/preview.png).
 
 </details>
 
