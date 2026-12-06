@@ -6,12 +6,23 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>نمونهٔ محصول نظرسنجی — زبان کاغذی</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=Vazirmatn:wght@400;500;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <style>
+      /* فونت‌ها به‌صورت داخلی (on-premise) میزبانی می‌شوند؛ بدون CDN */
+      @font-face {
+        font-family: "Vazirmatn";
+        src: url("fonts/Vazirmatn-Variable.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Noto Naskh Arabic";
+        src: url("fonts/NotoNaskhArabic-Bold.woff2") format("woff2");
+        font-weight: 500 700;
+        font-style: normal;
+        font-display: swap;
+      }
+    </style>
     <style>
       :root {
         --paper: #faf7f0;
