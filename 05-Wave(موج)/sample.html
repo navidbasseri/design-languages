@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>نمونهٔ موج</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      /* ——— فونت: وزیرمتن، میزبانی داخلی (WOFF2 متغیر)؛ بدون CDN ——— */
+      @font-face {
+        font-family: "Vazirmatn";
+        src: url("./fonts/Vazirmatn-Variable.woff2") format("woff2-variations");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      /* ——— زبان طراحی «موج» ———
+         حلقه‌های هم‌مرکز طلایی، ژرفای آبیِ بازتاب آسمان، و نقطه‌ای آرام در مرکز. */
+      :root {
+        --gold-line: #efc95c;      /* خط نورِ کاستیک روی آب */
+        --gold: #d9a83c;           /* طلاییِ موج */
+        --gold-deep: #a97c1e;
+        --sand: #b3a469;           /* شنِ کف آب */
+        --sand-pale: #e9e2c8;
+        --sky: #4a7fb5;            /* آبیِ بازتاب آسمان */
+        --sky-bright: #608dd6;
+        --deep: #14384a;           /* ژرفای آب */
+        --deep-2: #0d2836;
+        --shadow-green: #454c3e;   /* سبزِ سایهٔ درختان در آب */
+        --stone: #8a8175;          /* نقطهٔ مرکز */
+
+        --bg: #f4efdd;
+        --bg-soft: #ece5cd;
+        --ink: #17384a;
+        --ink-soft: #46606e;
+        --card: #fbf8ec;
+        --line: #d8cfa9;
+        --on-deep: #f2ecd8;
+        --on-deep-soft: #b9cdd4;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b222f;
+          --bg-soft: #0e2a3a;
+          --ink: #f0ead6;
+          --ink-soft: #a9bfc7;
+          --card: #123343;
+          --line: #24506a;
+          --on-deep: #f2ecd8;
+          --on-deep-soft: #b9cdd4;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Vazirmatn", system-ui, Tahoma, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.9;
+        font-size: 1rem;
+      }
+      ::selection { background: var(--gold); color: #122c3c; }
+      img { max-width: 100%; display: block; }
+      a { color: inherit; }
+      .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+      /* ——— نشانه: حلقه‌های هم‌مرکز ——— */
+      .rings-mark { flex: none; }
+
+      /* ——— سربرگ ——— */
+      .topbar {
+        background: var(--deep-2);
+        color: var(--on-deep);
+        font-size: .82rem;
+      }
+      .topbar .wrap {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 1rem; padding-block: .3rem; flex-wrap: wrap;
+      }
+      .topbar a { text-decoration: none; opacity: .85; padding: .35rem .2rem; display: inline-block; }
+      .topbar a:hover { opacity: 1; color: var(--gold-line); }
+      .topbar nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+
+      header.site {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      header.site .wrap {
+        display: flex; align-items: center; gap: .9rem;
+        padding-block: .65rem;
+      }
+      .brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; }
+      .brand b { font-size: 1.15rem; font-weight: 800; line-height: 1.3; display: block; }
+      .brand small { color: var(--ink-soft); font-size: .78rem; line-height: 1.4; display: block; }
+      header.site nav.main {
+        margin-inline-start: auto; display: flex; gap: .25rem; flex-wrap: wrap;
+      }
+      header.site nav.main a {
+        text-decoration: none; font-weight: 500; font-size: .95rem;
+        padding: .55rem .8rem; border-radius: 999px;
+      }
+      header.site nav.main a:hover { background: var(--bg-soft); color: var(--gold-deep); }
+      @media (max-width: 640px) {
+        header.site nav.main { display: none; }
+      }
+
+      /* ——— قهرمان: سطح آب ——— */
+      .hero {
+        position: relative; overflow: hidden; isolation: isolate;
+        background: var(--deep-2); color: var(--on-deep);
+      }
+      .hero .symbol {
+        position: absolute; inset: 0; z-index: -2;
+        width: 100%; height: 100%;
+      }
+      .hero .veil {
+        position: absolute; inset: 0; z-index: -1;
+        background:
+          linear-gradient(to top, rgba(9, 30, 43, .88) 0%, rgba(9, 30, 43, .38) 46%, rgba(9, 30, 43, .12) 100%);
+      }
+      #rippleCanvas { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; touch-action: pan-y; }
+      .hero .wrap {
+        position: relative; z-index: 1; pointer-events: none;
+        padding-block: clamp(4.5rem, 14vw, 8.5rem) clamp(3.5rem, 9vw, 6rem);
+      }
+      .hero .wrap a, .hero .wrap button { pointer-events: auto; }
+      .hero h1 {
+        font-size: clamp(2rem, 6.2vw, 3.6rem);
+        font-weight: 900; line-height: 1.35; margin: 0 0 1rem; max-width: 15em;
+        text-shadow: 0 2px 26px rgba(0,0,0,.45);
+      }
+      .hero h1 .gold { color: var(--gold-line); }
+      .hero p.lede {
+        font-size: clamp(1.02rem, 2.4vw, 1.22rem);
+        color: var(--on-deep); opacity: .92; max-width: 34em; margin: 0 0 2rem;
+        text-shadow: 0 1px 14px rgba(0,0,0,.5);
+      }
+      .hero .hint {
+        display: inline-flex; align-items: center; gap: .55rem;
+        font-size: .85rem; color: var(--on-deep-soft);
+        border: 1px solid rgba(239, 201, 92, .4); border-radius: 999px;
+        padding: .35rem .9rem; margin-bottom: 1.6rem;
+        background: rgba(9, 30, 43, .35);
+      }
+      .hero .hint .dot {
+        width: .55rem; height: .55rem; border-radius: 50%;
+        background: var(--gold-line); flex: none;
+        animation: pulse 2.6s ease-out infinite;
+      }
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(239,201,92,.55); }
+        70% { box-shadow: 0 0 0 12px rgba(239,201,92,0); }
+        100% { box-shadow: 0 0 0 0 rgba(239,201,92,0); }
+      }
+      .cta-row { display: flex; gap: .8rem; flex-wrap: wrap; }
+
+      /* ——— دکمه‌ها: قرصی، چون موج گرد است ——— */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+        border-radius: 999px; padding: .8rem 1.7rem;
+        font: inherit; font-weight: 700; font-size: .98rem;
+        text-decoration: none; cursor: pointer; border: 1.5px solid transparent;
+        transition: transform .18s ease, background .18s ease, border-color .18s ease;
+        min-height: 3rem;
+      }
+      .btn:active { transform: scale(.97); }
+      .btn-gold { background: var(--gold); color: #152f40; }
+      .btn-gold:hover { background: var(--gold-line); }
+      .btn-ghost { background: transparent; color: var(--on-deep); border-color: rgba(242,236,216,.55); }
+      .btn-ghost:hover { border-color: var(--gold-line); color: var(--gold-line); }
+      .btn-deep { background: var(--deep); color: var(--on-deep); }
+      .btn-deep:hover { background: var(--deep-2); }
+      .btn-outline { background: transparent; color: var(--ink); border-color: var(--line); }
+      .btn-outline:hover { border-color: var(--gold); color: var(--gold-deep); }
+
+      /* ——— بخش‌ها ——— */
+      section.block { padding-block: clamp(3.2rem, 8vw, 5.5rem); }
+      section.block.deep { background: var(--deep); color: var(--on-deep); }
+      section.block.soft { background: var(--bg-soft); }
+      .sec-head { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 2.2rem; }
+      .sec-head h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); font-weight: 800; line-height: 1.5; margin: 0; }
+      .sec-head p { margin: .3rem 0 0; color: var(--ink-soft); max-width: 40em; }
+      section.deep .sec-head p { color: var(--on-deep-soft); }
+      .sec-head .rings-mark { margin-top: .35rem; }
+
+      /* ——— دربارهٔ موج ——— */
+      .source-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 2.2rem; align-items: start; }
+      @media (max-width: 820px) { .source-grid { grid-template-columns: 1fr; } }
+      .source-grid p { margin: 0 0 1.1rem; font-size: 1.04rem; }
+      .source-grid p strong { color: var(--gold-deep); }
+      @media (prefers-color-scheme: dark) { .source-grid p strong { color: var(--gold-line); } }
+      .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+      .gallery figure { margin: 0; }
+      .gallery .motif {
+        border-radius: 18px; overflow: hidden; aspect-ratio: 4/3;
+        border: 1px solid var(--line);
+      }
+      .gallery .motif svg { width: 100%; height: 100%; display: block; }
+      .gallery figure.wide { grid-column: 1 / -1; }
+      .gallery figure.wide .motif { aspect-ratio: 16/8; }
+      .gallery figcaption { font-size: .8rem; color: var(--ink-soft); padding-top: .4rem; }
+      .pull {
+        border-inline-start: 3px solid var(--gold);
+        padding: .2rem 1.1rem .2rem 0; margin: 1.6rem 0 0;
+        font-size: 1.15rem; font-weight: 500; line-height: 2;
+      }
+
+      /* ——— پالت رنگ ——— */
+      .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .9rem; }
+      .swatch {
+        border-radius: 20px; overflow: hidden; border: 1px solid var(--line);
+        background: var(--card); text-align: start; cursor: pointer; padding: 0; font: inherit;
+        transition: transform .18s ease;
+        min-height: 0;
+      }
+      .swatch:hover { transform: translateY(-3px); }
+      .swatch .chip { display: block; height: 92px; position: relative; }
+      .swatch .chip::after {
+        content: ""; position: absolute; inset: 0;
+        background: radial-gradient(circle at 78% 18%, rgba(255,255,255,.35), transparent 46%);
+      }
+      .swatch .meta { display: block; padding: .7rem .9rem .85rem; }
+      .swatch .meta b { display: block; font-size: .95rem; line-height: 1.5; }
+      .swatch .meta span { font-size: .8rem; color: var(--ink-soft); direction: ltr; unicode-bidi: embed; letter-spacing: .04em; }
+      .swatch .meta small { display: block; font-size: .78rem; color: var(--ink-soft); margin-top: .15rem; line-height: 1.6; }
+      .copied-toast {
+        position: fixed; inset-inline: 0; bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 1.2rem);
+        margin-inline: auto; width: max-content; max-width: 90vw;
+        background: var(--deep-2); color: var(--gold-line);
+        padding: .6rem 1.3rem; border-radius: 999px; font-size: .9rem; font-weight: 500;
+        opacity: 0; pointer-events: none; transform: translateY(8px);
+        transition: opacity .25s ease, transform .25s ease; z-index: 80;
+        border: 1px solid rgba(239,201,92,.35);
+      }
+      .copied-toast.show { opacity: 1; transform: translateY(0); }
+
+      /* ——— اصول ——— */
+      .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+      .principle {
+        background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+        padding: 1.4rem 1.3rem 1.2rem; position: relative; overflow: hidden;
+      }
+      .principle .deco {
+        position: absolute; inset-inline-end: -34px; top: -34px; opacity: .16; pointer-events: none;
+      }
+      .principle h3 { margin: 0 0 .5rem; font-size: 1.12rem; font-weight: 800; }
+      .principle p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+      .principle .num {
+        font-size: .8rem; font-weight: 700; color: var(--gold-deep);
+        letter-spacing: .02em; display: block; margin-bottom: .4rem;
+      }
+      @media (prefers-color-scheme: dark) { .principle .num { color: var(--gold-line); } }
+
+      /* ——— خدمات (مؤلفه‌ها) ——— */
+      .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+      .service {
+        background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+        padding: 1.5rem 1.35rem; text-decoration: none; display: block;
+        transition: border-color .18s ease, transform .18s ease;
+      }
+      .service:hover { border-color: var(--gold); transform: translateY(-3px); }
+      .service .ic {
+        width: 52px; height: 52px; border-radius: 50%;
+        display: grid; place-items: center; margin-bottom: .9rem;
+        background: radial-gradient(circle, var(--sand-pale) 0 34%, #ded2a4 35% 52%, var(--sand-pale) 53% 100%);
+        color: var(--deep); font-size: 1.3rem; font-weight: 900;
+      }
+      @media (prefers-color-scheme: dark) {
+        .service .ic { background: radial-gradient(circle, #1d4a61 0 34%, #2a5d77 35% 52%, #1d4a61 53% 100%); color: var(--gold-line); }
+      }
+      .service h3 { margin: 0 0 .35rem; font-size: 1.08rem; font-weight: 700; }
+      .service p { margin: 0; color: var(--ink-soft); font-size: .93rem; }
+      .service .go { display: inline-block; margin-top: .8rem; font-size: .88rem; font-weight: 700; color: var(--gold-deep); }
+      @media (prefers-color-scheme: dark) { .service .go { color: var(--gold-line); } }
+
+      /* ——— اخبار روی ژرفا ——— */
+      .news-list { display: grid; gap: 0; }
+      .news-item {
+        display: flex; gap: 1.2rem; align-items: baseline;
+        padding: 1.15rem .4rem; text-decoration: none;
+        border-bottom: 1px solid rgba(239,201,92,.18);
+      }
+      .news-item:first-child { border-top: 1px solid rgba(239,201,92,.18); }
+      .news-item:hover h3 { color: var(--gold-line); }
+      .news-item .date {
+        flex: none; text-align: center; color: var(--gold-line);
+        border: 1px solid rgba(239,201,92,.4); border-radius: 16px;
+        padding: .35rem .7rem; line-height: 1.5; min-width: 86px;
+      }
+      .news-item .date b { display: block; font-size: 1.05rem; }
+      .news-item .date span { font-size: .75rem; color: var(--on-deep-soft); }
+      .news-item h3 { margin: 0 0 .2rem; font-size: 1.05rem; font-weight: 700; transition: color .15s ease; }
+      .news-item p { margin: 0; color: var(--on-deep-soft); font-size: .92rem; }
+      @media (max-width: 560px) {
+        .news-item { flex-direction: column; gap: .5rem; }
+        .news-item .date { display: flex; gap: .5rem; align-items: baseline; min-width: 0; }
+        .news-item .date b { display: inline; }
+      }
+      .notice {
+        margin-top: 2rem; border-radius: 22px; padding: 1.3rem 1.5rem;
+        background: rgba(239,201,92,.1); border: 1px dashed rgba(239,201,92,.5);
+        display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap;
+      }
+      .notice b { color: var(--gold-line); }
+      .notice p { margin: 0; flex: 1 1 260px; }
+
+      /* ——— تایپوگرافی و فاصله ——— */
+      .type-scale { display: grid; gap: .4rem; }
+      .type-scale .row {
+        display: flex; align-items: baseline; gap: 1.2rem; flex-wrap: wrap;
+        padding: .7rem 0; border-bottom: 1px solid var(--line);
+      }
+      .type-scale .row:last-child { border-bottom: 0; }
+      .type-scale .tag { flex: none; width: 118px; font-size: .8rem; color: var(--ink-soft); direction: ltr; text-align: end; unicode-bidi: embed; }
+      .type-scale .sample { font-weight: 800; line-height: 1.5; }
+      .rhythm { display: flex; align-items: flex-end; gap: 0; margin-top: 2rem; direction: ltr; }
+      .rhythm .step { border-top: 2px solid var(--gold); position: relative; }
+      .rhythm .step span {
+        position: absolute; top: .45rem; inset-inline-start: 0; font-size: .75rem; color: var(--ink-soft);
+      }
+
+      /* ——— پانویس ——— */
+      footer.site {
+        background: var(--deep-2); color: var(--on-deep-soft);
+        padding-block: 2.6rem 2.2rem; font-size: .92rem;
+      }
+      footer.site .wrap { display: grid; gap: 1.4rem; }
+      footer.site .fbrand { display: flex; align-items: center; gap: .8rem; color: var(--on-deep); font-weight: 700; }
+      footer.site .cols { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+      footer.site .cols div { display: grid; gap: .3rem; }
+      footer.site a { text-decoration: none; padding: .3rem 0; display: inline-block; }
+      footer.site a:hover { color: var(--gold-line); }
+      footer.site .credit { border-top: 1px solid rgba(239,201,92,.2); padding-top: 1.2rem; line-height: 2; }
+      footer.site .credit b { color: var(--gold-line); font-weight: 500; }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .hero .hint .dot { animation: none; }
+        .btn, .service, .swatch { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- نوار بالایی -->
+    <div class="topbar">
+      <div class="wrap">
+        <span>پیش‌نمایش زندهٔ زبان طراحی «موج»</span>
+        <nav aria-label="پیوندهای بالایی">
+          <a href="#services">خدمات</a>
+          <a href="#news">اخبار</a>
+          <a href="#language">زبان طراحی موج</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- سربرگ -->
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="#">
+          <svg class="rings-mark" width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+            <circle cx="23" cy="23" r="21" fill="none" stroke="#d9a83c" stroke-width="1.6"/>
+            <circle cx="23" cy="23" r="15.5" fill="none" stroke="#d9a83c" stroke-width="1.6" opacity=".65"/>
+            <circle cx="23" cy="23" r="10" fill="none" stroke="#d9a83c" stroke-width="1.6" opacity=".4"/>
+            <circle cx="23" cy="23" r="4.6" fill="#8a8175"/>
+          </svg>
+          <span>
+            <b>موج</b>
+            <small>نمونهٔ تارنما با زبان طراحی «موج»</small>
+          </span>
+        </a>
+        <nav class="main" aria-label="ناوبری اصلی">
+          <a href="#about">دربارهٔ موج</a>
+          <a href="#palette">رنگ‌ها</a>
+          <a href="#principles">اصول</a>
+          <a href="#services">خدمات</a>
+          <a href="#news">اخبار و اطلاعیه‌ها</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- قهرمان: سطح آب، با موجِ زنده -->
+    <section class="hero" id="hero">
+      <svg class="symbol" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="waterField" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5583b8" />
+            <stop offset=".3" stop-color="#2e5a7c" />
+            <stop offset=".58" stop-color="#14384a" />
+            <stop offset=".82" stop-color="#274b3e" />
+            <stop offset="1" stop-color="#3d4a2c" />
+          </linearGradient>
+          <radialGradient id="ringGlow" cx=".5" cy=".356" r=".6">
+            <stop offset="0" stop-color="#efc95c" stop-opacity=".26" />
+            <stop offset="1" stop-color="#efc95c" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="url(#waterField)" />
+        <rect width="1600" height="900" fill="url(#ringGlow)" />
+        <!-- خط‌های نورِ کاستیک بر پهنهٔ پایین آب -->
+        <g fill="none" stroke="#f1e29c" stroke-linecap="round">
+          <path d="M-20 648 q200 -16 400 0 t400 0 t400 0 t440 0" stroke-width="3" opacity=".3" />
+          <path d="M-20 692 q200 -14 400 0 t400 0 t400 0 t440 0" stroke-width="2.4" opacity=".22" />
+          <path d="M-20 738 q200 -18 400 0 t400 0 t400 0 t440 0" stroke-width="3" opacity=".26" />
+          <path d="M-20 788 q200 -14 400 0 t400 0 t400 0 t440 0" stroke-width="2.2" opacity=".18" />
+          <path d="M-20 840 q200 -16 400 0 t400 0 t400 0 t440 0" stroke-width="2.6" opacity=".2" />
+        </g>
+        <!-- حلقه‌های هم‌مرکز موج، از یک نقطهٔ مرکزی -->
+        <g fill="none" stroke="#efc95c">
+          <circle cx="800" cy="320" r="58" stroke-width="2.6" opacity=".9" />
+          <circle cx="800" cy="320" r="108" stroke-width="2.2" opacity=".72" />
+          <circle cx="800" cy="320" r="164" stroke-width="2" opacity=".6" />
+          <circle cx="800" cy="320" r="226" stroke-width="1.8" opacity=".5" />
+          <circle cx="800" cy="320" r="294" stroke-width="1.7" opacity=".42" />
+          <circle cx="800" cy="320" r="368" stroke-width="1.6" opacity=".34" />
+          <circle cx="800" cy="320" r="448" stroke-width="1.5" opacity=".27" />
+          <circle cx="800" cy="320" r="534" stroke-width="1.4" opacity=".21" />
+          <circle cx="800" cy="320" r="626" stroke-width="1.3" opacity=".16" />
+          <circle cx="800" cy="320" r="724" stroke-width="1.2" opacity=".12" />
+          <circle cx="800" cy="320" r="828" stroke-width="1.1" opacity=".09" />
+        </g>
+        <!-- نقطهٔ آغاز، در مرکز حلقه‌ها -->
+        <circle cx="800" cy="320" r="17" fill="#8a8175" />
+        <circle cx="800" cy="320" r="17" fill="none" stroke="#cfc6b6" stroke-width="2" opacity=".55" />
+        <circle cx="800" cy="320" r="6.5" fill="#cfc6b6" />
+      </svg>
+      <div class="veil"></div>
+      <canvas id="rippleCanvas" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <span class="hint"><span class="dot"></span> روی آب بزنید؛ موج از همان‌جا آغاز می‌شود</span>
+        <h1>یک نقطهٔ آرام،<br />و موجی که به <span class="gold">همه‌جا</span> می‌رسد</h1>
+        <p class="lede">
+          «موج» زبانی است بر پایهٔ حلقه‌های هم‌مرکز: از یک نقطهٔ آرام آغاز می‌شوند،
+          بر پهنه‌ای از نور طلایی می‌گسترند و به ژرفای آبی می‌رسند.
+          هر نماد و رنگ این زبان، از همین رفتار آب آمده است.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="#language">آشنایی با زبان موج</a>
+          <a class="btn btn-ghost" href="#services">خدمات</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- دربارهٔ موج -->
+    <section class="block" id="about">
+      <div class="wrap">
+        <div class="sec-head">
+          <svg class="rings-mark" width="40" height="40" viewBox="0 0 46 46" aria-hidden="true">
+            <circle cx="23" cy="23" r="21" fill="none" stroke="#d9a83c" stroke-width="1.8"/>
+            <circle cx="23" cy="23" r="15.5" fill="none" stroke="#d9a83c" stroke-width="1.8" opacity=".6"/>
+            <circle cx="23" cy="23" r="10" fill="none" stroke="#d9a83c" stroke-width="1.8" opacity=".38"/>
+            <circle cx="23" cy="23" r="4.6" fill="#8a8175"/>
+          </svg>
+          <div>
+            <h2>آغاز از یک نقطه</h2>
+            <p>نگاره‌هایی نمادین از رفتار موج؛ هرچه در این زبان می‌بینید، از دل همین حرکت آمده است.</p>
+          </div>
+        </div>
+        <div class="source-grid">
+          <div>
+            <p>
+              همه‌چیز از یک نقطه شروع می‌شود؛ نقطه‌ای کوچک و خاموش، بی‌هیچ نمایش. اما اثرش
+              <strong>تمام سطح آب</strong> را می‌گیرد: حلقه پشت حلقه، از مرکز تا دوردست،
+              بی‌آن‌که جایی بی‌نصیب بماند.
+            </p>
+            <p>
+              نور از آب کم‌عمق می‌گذرد و بر کف، خط‌هایی طلایی و لرزان می‌کشد؛
+              همان خط‌هایی که در این زبان، تنها زیورِ مجاز است. در ژرفا، آب رنگ عوض می‌کند:
+              آبیِ عمیق و سایه‌هایی تیره و آرام.
+            </p>
+            <p>
+              پس قاعدهٔ موج ساده است: <strong>مرکز، آرام و یگانه باشد؛ اثر، گسترده و پیوسته.</strong>
+              هر صفحه یک کانون دارد، و هر عنصر یا در خدمت آن کانون است، یا حلقه‌ای از موج اوست.
+            </p>
+            <blockquote class="pull">
+              «کوچک‌ترین نقطه هم، اگر درست در مرکز باشد، به همه‌جا می‌رسد.»
+            </blockquote>
+          </div>
+          <div class="gallery">
+            <figure class="wide">
+              <div class="motif">
+                <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="نگارهٔ نمادین خط‌های طلایی نور بر کف آب، میان موج‌های ریز">
+                  <defs>
+                    <linearGradient id="sandField" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#c9ba7d" />
+                      <stop offset="1" stop-color="#97864e" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="800" height="400" fill="url(#sandField)" />
+                  <g fill="none" stroke="#f7ecc0" stroke-linecap="round">
+                    <path d="M-16 52 q102 -14 204 0 t204 0 t204 0 t204 0" stroke-width="4" opacity=".75" />
+                    <path d="M-16 96 q102 -12 204 0 t204 0 t204 0 t204 0" stroke-width="3" opacity=".55" />
+                    <path d="M-16 138 q102 -16 204 0 t204 0 t204 0 t204 0" stroke-width="4.5" opacity=".8" />
+                    <path d="M-16 184 q102 -12 204 0 t204 0 t204 0 t204 0" stroke-width="3" opacity=".5" />
+                    <path d="M-16 226 q102 -15 204 0 t204 0 t204 0 t204 0" stroke-width="4" opacity=".7" />
+                    <path d="M-16 272 q102 -12 204 0 t204 0 t204 0 t204 0" stroke-width="3" opacity=".55" />
+                    <path d="M-16 316 q102 -16 204 0 t204 0 t204 0 t204 0" stroke-width="4.5" opacity=".75" />
+                    <path d="M-16 360 q102 -12 204 0 t204 0 t204 0 t204 0" stroke-width="3" opacity=".5" />
+                  </g>
+                  <g fill="none" stroke="#8a7a3c" stroke-linecap="round" opacity=".35">
+                    <path d="M-16 74 q102 -12 204 0 t204 0 t204 0 t204 0" stroke-width="2.4" />
+                    <path d="M-16 160 q102 -12 204 0 t204 0 t204 0 t204 0" stroke-width="2.4" />
+                    <path d="M-16 248 q102 -12 204 0 t204 0 t204 0 t204 0" stroke-width="2.4" />
+                    <path d="M-16 338 q102 -12 204 0 t204 0 t204 0 t204 0" stroke-width="2.4" />
+                  </g>
+                </svg>
+              </div>
+              <figcaption>کاستیک: نمادِ نورِ شکسته بر کف آب</figcaption>
+            </figure>
+            <figure>
+              <div class="motif">
+                <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="نگارهٔ نمادین نقطهٔ آغاز در ژرفای آبی، با حلقه‌های فشردهٔ موج پیرامون آن">
+                  <defs>
+                    <radialGradient id="deepPool" cx=".5" cy=".47" r=".75">
+                      <stop offset="0" stop-color="#2e5a7c" />
+                      <stop offset=".55" stop-color="#14384a" />
+                      <stop offset="1" stop-color="#0d2836" />
+                    </radialGradient>
+                  </defs>
+                  <rect width="400" height="300" fill="url(#deepPool)" />
+                  <g fill="none" stroke="#efc95c">
+                    <circle cx="200" cy="140" r="26" stroke-width="2.2" opacity=".9" />
+                    <circle cx="200" cy="140" r="48" stroke-width="2" opacity=".72" />
+                    <circle cx="200" cy="140" r="72" stroke-width="1.8" opacity=".58" />
+                    <circle cx="200" cy="140" r="98" stroke-width="1.6" opacity=".46" />
+                    <circle cx="200" cy="140" r="126" stroke-width="1.5" opacity=".36" />
+                    <circle cx="200" cy="140" r="156" stroke-width="1.4" opacity=".27" />
+                    <circle cx="200" cy="140" r="188" stroke-width="1.3" opacity=".2" />
+                  </g>
+                  <circle cx="200" cy="140" r="9" fill="#8a8175" />
+                  <circle cx="200" cy="140" r="3.4" fill="#cfc6b6" />
+                </svg>
+              </div>
+              <figcaption>مرکز: نمادِ نقطهٔ آغاز و نخستین حلقه‌ها</figcaption>
+            </figure>
+            <figure>
+              <div class="motif">
+                <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="نگارهٔ نمادین حلقه‌های موج که از یک مرکز تا دوردست پهنهٔ طلایی گسترده شده‌اند">
+                  <defs>
+                    <linearGradient id="goldField" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#ddd09a" />
+                      <stop offset="1" stop-color="#b3a469" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="400" height="300" fill="url(#goldField)" />
+                  <g fill="none" stroke="#fff3c4">
+                    <circle cx="168" cy="104" r="20" stroke-width="2.4" opacity=".95" />
+                    <circle cx="168" cy="104" r="42" stroke-width="2.2" opacity=".85" />
+                    <circle cx="168" cy="104" r="66" stroke-width="2" opacity=".75" />
+                    <circle cx="168" cy="104" r="92" stroke-width="1.9" opacity=".65" />
+                    <circle cx="168" cy="104" r="120" stroke-width="1.8" opacity=".55" />
+                    <circle cx="168" cy="104" r="150" stroke-width="1.7" opacity=".46" />
+                    <circle cx="168" cy="104" r="182" stroke-width="1.6" opacity=".38" />
+                    <circle cx="168" cy="104" r="216" stroke-width="1.5" opacity=".3" />
+                    <circle cx="168" cy="104" r="252" stroke-width="1.4" opacity=".24" />
+                  </g>
+                  <circle cx="168" cy="104" r="7" fill="#8a8175" />
+                </svg>
+              </div>
+              <figcaption>گستره: نمادِ حلقه‌ها تا دوردست</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- پالت رنگ -->
+    <section class="block soft" id="palette">
+      <div class="wrap">
+        <div class="sec-head">
+          <svg class="rings-mark" width="40" height="40" viewBox="0 0 46 46" aria-hidden="true">
+            <circle cx="23" cy="23" r="21" fill="none" stroke="#d9a83c" stroke-width="1.8"/>
+            <circle cx="23" cy="23" r="15.5" fill="none" stroke="#d9a83c" stroke-width="1.8" opacity=".6"/>
+            <circle cx="23" cy="23" r="10" fill="none" stroke="#d9a83c" stroke-width="1.8" opacity=".38"/>
+            <circle cx="23" cy="23" r="4.6" fill="#8a8175"/>
+          </svg>
+          <div>
+            <h2>رنگ‌ها: از خودِ آب</h2>
+            <p>هر نمونه، رنگِ ناحیه‌ای از همین پهنه است — از روشن‌ترین خطِ نور تا تاریک‌ترین سایهٔ آب. برای کپی‌کردن کد رنگ، روی هر نمونه بزنید.</p>
+          </div>
+        </div>
+        <div class="swatches" id="swatches"><!-- با اسکریپت ساخته می‌شود --></div>
+      </div>
+    </section>
+
+    <!-- اصول -->
+    <section class="block" id="principles">
+      <div class="wrap">
+        <div class="sec-head">
+          <svg class="rings-mark" width="40" height="40" viewBox="0 0 46 46" aria-hidden="true">
+            <circle cx="23" cy="23" r="21" fill="none" stroke="#d9a83c" stroke-width="1.8"/>
+            <circle cx="23" cy="23" r="15.5" fill="none" stroke="#d9a83c" stroke-width="1.8" opacity=".6"/>
+            <circle cx="23" cy="23" r="10" fill="none" stroke="#d9a83c" stroke-width="1.8" opacity=".38"/>
+            <circle cx="23" cy="23" r="4.6" fill="#8a8175"/>
+          </svg>
+          <div>
+            <h2>اصول زبان موج</h2>
+            <p>شش قاعده که از رفتار آب خوانده شده‌اند و در همهٔ صفحه‌ها جاری‌اند.</p>
+          </div>
+        </div>
+        <div class="principles">
+          <article class="principle">
+            <svg class="deco" width="120" height="120" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="none" stroke="#d9a83c" stroke-width="1.6"/><circle cx="23" cy="23" r="15" fill="none" stroke="#d9a83c" stroke-width="1.6"/><circle cx="23" cy="23" r="9" fill="none" stroke="#d9a83c" stroke-width="1.6"/></svg>
+            <span class="num">اصل یکم</span>
+            <h3>یک مرکز، یک کانون</h3>
+            <p>هر صفحه فقط یک نقطهٔ آغاز دارد؛ مهم‌ترین پیام یا کنش. بقیهٔ عناصر، حلقه‌های پیرامون آن‌اند و با آن رقابت نمی‌کنند.</p>
+          </article>
+          <article class="principle">
+            <svg class="deco" width="120" height="120" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="none" stroke="#d9a83c" stroke-width="1.6"/><circle cx="23" cy="23" r="15" fill="none" stroke="#d9a83c" stroke-width="1.6"/><circle cx="23" cy="23" r="9" fill="none" stroke="#d9a83c" stroke-width="1.6"/></svg>
+            <span class="num">اصل دوم</span>
+            <h3>حلقه به‌جای خط</h3>
+            <p>جداکننده‌ها و قاب‌ها خمیده‌اند، نه تیز و راست. گوشه‌ها گرد است و دکمه‌ها قرصی؛ چون در آب، هیچ لبهٔ تیزی دوام نمی‌آورد.</p>
+          </article>
+          <article class="principle">
+            <svg class="deco" width="120" height="120" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="none" stroke="#d9a83c" stroke-width="1.6"/><circle cx="23" cy="23" r="15" fill="none" stroke="#d9a83c" stroke-width="1.6"/><circle cx="23" cy="23" r="9" fill="none" stroke="#d9a83c" stroke-width="1.6"/></svg>
+            <span class="num">اصل سوم</span>
+            <h3>طلایی، فقط خطِ نور</h3>
+            <p>طلایی رنگِ پرکردن نیست؛ خط باریکِ نور است روی آب. برای تأکید، پیوندِ فعال و لحظهٔ توجه به کار می‌رود، نه برای سطح‌های بزرگ.</p>
+          </article>
+          <article class="principle">
+            <svg class="deco" width="120" height="120" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="none" stroke="#d9a83c" stroke-width="1.6"/><circle cx="23" cy="23" r="15" fill="none" stroke="#d9a83c" stroke-width="1.6"/><circle cx="23" cy="23" r="9" fill="none" stroke="#d9a83c" stroke-width="1.6"/></svg>
+            <span class="num">اصل چهارم</span>
+            <h3>سطحِ روشن، ژرفای آرام</h3>
+            <p>دو پهنه داریم: سطحِ شنی و روشن برای خواندن و کار، و ژرفای آبی برای تیترها، خبرها و لحظه‌های سنگین. هر بخش فقط در یکی از این دو پهنه زندگی می‌کند.</p>
+          </article>
+          <article class="principle">
+            <svg class="deco" width="120" height="120" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="none" stroke="#d9a83c" stroke-width="1.6"/><circle cx="23" cy="23" r="15" fill="none" stroke="#d9a83c" stroke-width="1.6"/><circle cx="23" cy="23" r="9" fill="none" stroke="#d9a83c" stroke-width="1.6"/></svg>
+            <span class="num">اصل پنجم</span>
+            <h3>فاصله‌ها، مثل حلقه‌ها</h3>
+            <p>هرچه از کانون دورتر، فاصله بازتر. مقیاس فاصله از گام‌های ۴ و ۸ آغاز می‌شود و با ۱۶، ۲۴، ۴۰ و ۶۴ گسترش می‌یابد؛ ریتمی که چشم، بی‌صدا حسش می‌کند.</p>
+          </article>
+          <article class="principle">
+            <svg class="deco" width="120" height="120" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="none" stroke="#d9a83c" stroke-width="1.6"/><circle cx="23" cy="23" r="15" fill="none" stroke="#d9a83c" stroke-width="1.6"/><circle cx="23" cy="23" r="9" fill="none" stroke="#d9a83c" stroke-width="1.6"/></svg>
+            <span class="num">اصل ششم</span>
+            <h3>حرکت، از جنس آب</h3>
+            <p>جنبش‌ها گسترشِ حلقه‌اند: آرام آغاز می‌شوند، پهن می‌شوند و محو. هیچ پرش و تکان ناگهانی‌ای در این زبان جایی ندارد.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- خدمات -->
+    <section class="block soft" id="services">
+      <div class="wrap">
+        <div class="sec-head">
+          <svg class="rings-mark" width="40" height="40" viewBox="0 0 46 46" aria-hidden="true">
+            <circle cx="23" cy="23" r="21" fill="none" stroke="#d9a83c" stroke-width="1.8"/>
+            <circle cx="23" cy="23" r="15.5" fill="none" stroke="#d9a83c" stroke-width="1.8" opacity=".6"/>
+            <circle cx="23" cy="23" r="10" fill="none" stroke="#d9a83c" stroke-width="1.8" opacity=".38"/>
+            <circle cx="23" cy="23" r="4.6" fill="#8a8175"/>
+          </svg>
+          <div>
+            <h2>خدمات</h2>
+            <p>مؤلفه‌های کاربردی زبان موج، در قالب یک میز خدمت نمونه.</p>
+          </div>
+        </div>
+        <div class="services">
+          <a class="service" href="#news">
+            <span class="ic">۱</span>
+            <h3>میز خدمت الکترونیک</h3>
+            <p>ثبت و پیگیری درخواست‌های مراجعان، از یک کانون واحد و بدون سرگردانی میان سامانه‌ها.</p>
+            <span class="go">ورود به میز خدمت ←</span>
+          </a>
+          <a class="service" href="#news">
+            <span class="ic">۲</span>
+            <h3>اسناد و آیین‌نامه‌ها</h3>
+            <p>کتابخانهٔ اسناد: آیین‌نامه‌ها، دستورالعمل‌ها و فرم‌های رسمی، با جست‌وجوی یکپارچه.</p>
+            <span class="go">مشاهدهٔ اسناد ←</span>
+          </a>
+          <a class="service" href="#news">
+            <span class="ic">۳</span>
+            <h3>پژوهش و نوآوری</h3>
+            <p>معرفی طرح‌ها و دستاوردهای پژوهشی و مسیر همکاری با پژوهشگران و صنعت.</p>
+            <span class="go">آشنایی با طرح‌ها ←</span>
+          </a>
+          <a class="service" href="#news">
+            <span class="ic">۴</span>
+            <h3>تقویم رویدادها</h3>
+            <p>نشست‌ها، نمایشگاه‌ها و برنامه‌ها در یک نگاه؛ حلقه‌حلقه، از امروز تا پایان سال.</p>
+            <span class="go">دیدن تقویم ←</span>
+          </a>
+        </div>
+        <div class="cta-row" style="margin-top:1.8rem">
+          <a class="btn btn-deep" href="#news">همهٔ خدمات</a>
+          <a class="btn btn-outline" href="#language">دربارهٔ این زبان</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- اخبار روی ژرفا -->
+    <section class="block deep" id="news">
+      <div class="wrap">
+        <div class="sec-head">
+          <svg class="rings-mark" width="40" height="40" viewBox="0 0 46 46" aria-hidden="true">
+            <circle cx="23" cy="23" r="21" fill="none" stroke="#efc95c" stroke-width="1.8"/>
+            <circle cx="23" cy="23" r="15.5" fill="none" stroke="#efc95c" stroke-width="1.8" opacity=".6"/>
+            <circle cx="23" cy="23" r="10" fill="none" stroke="#efc95c" stroke-width="1.8" opacity=".38"/>
+            <circle cx="23" cy="23" r="4.6" fill="#a39b8e"/>
+          </svg>
+          <div>
+            <h2>اخبار و اطلاعیه‌ها</h2>
+            <p>بر پهنهٔ ژرفا: جایی برای خبرهای سنگین، با خط‌های نورِ طلایی میان هر خبر.</p>
+          </div>
+        </div>
+        <div class="news-list">
+          <a class="news-item" href="#news">
+            <span class="date"><b>۱۸</b><span>آذر ۱۴۰۵</span></span>
+            <span>
+              <h3>رونمایی از تارنمای تازه با زبان طراحی «موج»</h3>
+              <p>این تارنما از امروز با هویتی برگرفته از آب و نور بازطراحی شد؛ ساده‌تر، آرام‌تر و یکپارچه‌تر.</p>
+            </span>
+          </a>
+          <a class="news-item" href="#news">
+            <span class="date"><b>۱۵</b><span>آذر ۱۴۰۵</span></span>
+            <span>
+              <h3>اطلاعیه: ساعت کاری میز خدمت در هفتهٔ پژوهش</h3>
+              <p>میز خدمت در روزهای هفتهٔ پژوهش تا ساعت ۱۶ پاسخ‌گوی مراجعان خواهد بود.</p>
+            </span>
+          </a>
+          <a class="news-item" href="#news">
+            <span class="date"><b>۱۰</b><span>آذر ۱۴۰۵</span></span>
+            <span>
+              <h3>فراخوان همکاری پژوهشی سال ۱۴۰۶ منتشر شد</h3>
+              <p>پژوهشگران می‌توانند پیشنهادهای خود را از مسیر میز خدمت الکترونیک ثبت کنند.</p>
+            </span>
+          </a>
+        </div>
+        <div class="notice">
+          <b>اطلاعیهٔ مهم</b>
+          <p>به‌منظور به‌روزرسانی سامانه‌ها، میز خدمت الکترونیک روز پنجشنبه از ساعت ۲۲ تا ۲۴ در دسترس نخواهد بود. از شکیبایی شما سپاسگزاریم.</p>
+          <a class="btn btn-gold" href="#services">بازگشت به خدمات</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- تایپوگرافی و ریتم -->
+    <section class="block" id="language">
+      <div class="wrap">
+        <div class="sec-head">
+          <svg class="rings-mark" width="40" height="40" viewBox="0 0 46 46" aria-hidden="true">
+            <circle cx="23" cy="23" r="21" fill="none" stroke="#d9a83c" stroke-width="1.8"/>
+            <circle cx="23" cy="23" r="15.5" fill="none" stroke="#d9a83c" stroke-width="1.8" opacity=".6"/>
+            <circle cx="23" cy="23" r="10" fill="none" stroke="#d9a83c" stroke-width="1.8" opacity=".38"/>
+            <circle cx="23" cy="23" r="4.6" fill="#8a8175"/>
+          </svg>
+          <div>
+            <h2>حروف و ریتم</h2>
+            <p>قلم وزیرمتن، با وزن‌های سنگین برای تیتر و متن خوانا برای بدنه؛ فاصله‌ها بر مقیاس حلقه‌ها.</p>
+          </div>
+        </div>
+        <div class="type-scale">
+          <div class="row"><span class="tag">Display / 900</span><span class="sample" style="font-size:clamp(1.7rem,5vw,2.6rem)">موج، از یک نقطه آغاز می‌شود</span></div>
+          <div class="row"><span class="tag">Heading / 800</span><span class="sample" style="font-size:clamp(1.3rem,3.6vw,1.8rem)">حلقه‌ها تا دوردست می‌رسند</span></div>
+          <div class="row"><span class="tag">Subhead / 700</span><span class="sample" style="font-size:1.15rem">نور، بر سطح آب خط می‌کشد</span></div>
+          <div class="row"><span class="tag">Body / 400</span><span style="font-weight:400">متن بدنه آرام و پیوسته خوانده می‌شود؛ جمله‌ها کوتاه‌اند و هر پاراگراف، یک حلقهٔ کامل است که به مرکز بازمی‌گردد.</span></div>
+          <div class="row"><span class="tag">Caption / 500</span><span style="font-size:.85rem;color:var(--ink-soft)">زیرنویس نگاره: حلقه‌های موج، از مرکز تا دوردست.</span></div>
+        </div>
+        <div class="rhythm" aria-hidden="true">
+          <div class="step" style="width:4px"><span>4</span></div>
+          <div class="step" style="width:8px"><span>8</span></div>
+          <div class="step" style="width:16px"><span>16</span></div>
+          <div class="step" style="width:24px"><span>24</span></div>
+          <div class="step" style="width:40px"><span>40</span></div>
+          <div class="step" style="width:64px"><span>64</span></div>
+          <div class="step" style="width:96px"><span>96</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- پانویس -->
+    <footer class="site">
+      <div class="wrap">
+        <div class="fbrand">
+          <svg class="rings-mark" width="38" height="38" viewBox="0 0 46 46" aria-hidden="true">
+            <circle cx="23" cy="23" r="21" fill="none" stroke="#efc95c" stroke-width="1.8"/>
+            <circle cx="23" cy="23" r="15.5" fill="none" stroke="#efc95c" stroke-width="1.8" opacity=".6"/>
+            <circle cx="23" cy="23" r="10" fill="none" stroke="#efc95c" stroke-width="1.8" opacity=".38"/>
+            <circle cx="23" cy="23" r="4.6" fill="#a39b8e"/>
+          </svg>
+          زبان طراحی «موج» — نمونهٔ تارنما
+        </div>
+        <div class="cols">
+          <div>
+            <a href="#about">دربارهٔ موج</a>
+            <a href="#palette">پالت رنگ</a>
+            <a href="#principles">اصول طراحی</a>
+          </div>
+          <div>
+            <a href="#services">میز خدمت</a>
+            <a href="#news">اخبار و اطلاعیه‌ها</a>
+            <a href="#hero">بازگشت به سطح آب</a>
+          </div>
+        </div>
+        <p class="credit">
+          <b>این زبان طراحی بر اساس تجربیات و علاقه‌مندی‌های روزانهٔ نوید باصری ساخته شده است.</b>
+        </p>
+      </div>
+    </footer>
+
+    <div class="copied-toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      /* ——— پالت رنگ: نمونه‌ها با کد، و کپی با یک لمس ——— */
+      (function () {
+        var colors = [
+          { name: "نورِ کاستیک", hex: "#F1E29C", note: "روشن‌ترین خط‌های نور بر سطح آب" },
+          { name: "طلاییِ موج", hex: "#BDAB57", note: "میانگین طلاییِ حلقه‌ها در نور آفتاب" },
+          { name: "طلاییِ سایه‌دار", hex: "#B3A469", note: "میانگین کلیِ نمای نزدیک کاستیک" },
+          { name: "شنِ کف", hex: "#B1A171", note: "کف شنی، زیر آب کم‌عمق" },
+          { name: "آبیِ بازتاب", hex: "#608DD6", note: "بازتاب آسمان در ژرفای آب" },
+          { name: "سبزِ سایه", hex: "#484D40", note: "سایه‌های تیره بر سطح آب" },
+          { name: "نقطهٔ مرکز", hex: "#A39B8E", note: "رنگ خنثای نقطه‌ای که موج از آن آغاز می‌شود" },
+          { name: "ژرفای تیره", hex: "#1B1B12", note: "تاریک‌ترین سایه‌های آب" }
+        ];
+        var box = document.getElementById("swatches");
+        var toast = document.getElementById("toast");
+        var toastTimer = null;
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+        }
+        colors.forEach(function (c) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "swatch";
+          b.setAttribute("aria-label", "کپی کد رنگ " + c.name + " " + c.hex);
+          b.innerHTML =
+            '<span class="chip" style="background:' + c.hex + '"></span>' +
+            '<span class="meta"><b>' + c.name + '</b>' +
+            '<span>' + c.hex + '</span><small>' + c.note + "</small></span>";
+          b.addEventListener("click", function () {
+            var done = function () { showToast("کپی شد: " + c.hex + " — " + c.name); };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(c.hex).then(done, function () { showToast(c.hex + " — " + c.name); });
+            } else { showToast(c.hex + " — " + c.name); }
+          });
+          box.appendChild(b);
+        });
+      })();
+
+      /* ——— موجِ زنده روی قهرمان: حلقه‌هایی از نقطهٔ مرکز، و از لمس شما ——— */
+      (function () {
+        var canvas = document.getElementById("rippleCanvas");
+        var hero = document.getElementById("hero");
+        var ctx = canvas.getContext("2d");
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var ripples = [];
+        var MAX_R = 0;
+
+        function resize() {
+          var r = hero.getBoundingClientRect();
+          W = r.width; H = r.height; MAX_R = Math.max(W, H) * 0.75;
+          canvas.width = Math.round(W * dpr);
+          canvas.height = Math.round(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          if (reduced) drawStill();
+        }
+        function addRipple(x, y, strength) {
+          ripples.push({ x: x, y: y, r: 2, alpha: strength || 0.9, rings: 5 });
+          if (ripples.length > 14) ripples.shift();
+        }
+        function drawStill() {
+          ctx.clearRect(0, 0, W, H);
+          var cx = W * 0.5, cy = H * 0.36;
+          for (var r = 14; r < MAX_R; r += 26) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(239,201,92," + Math.max(0, 0.5 - r / MAX_R * 0.5) + ")";
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+          }
+        }
+        var last = 0, dripAt = 0;
+        function frame(t) {
+          ctx.clearRect(0, 0, W, H);
+          if (t - dripAt > 3400) {
+            dripAt = t;
+            addRipple(W * 0.5 + (Math.random() * 30 - 15), H * 0.36 + (Math.random() * 16 - 8), 0.75);
+          }
+          ripples = ripples.filter(function (rp) { return rp.alpha > 0.01 && rp.r < MAX_R; });
+          ripples.forEach(function (rp) {
+            for (var i = 0; i < rp.rings; i++) {
+              var rr = rp.r - i * 13;
+              if (rr <= 0) continue;
+              var fade = rp.alpha * (1 - i / (rp.rings + 1)) * (1 - rp.r / MAX_R);
+              if (fade <= 0.005) continue;
+              ctx.beginPath();
+              ctx.arc(rp.x, rp.y, rr, 0, Math.PI * 2);
+              ctx.strokeStyle = "rgba(239,201,92," + fade.toFixed(3) + ")";
+              ctx.lineWidth = i === 0 ? 2 : 1.3;
+              ctx.stroke();
+            }
+            rp.r += 0.9 + rp.r * 0.004;
+            rp.alpha *= 0.996;
+          });
+          last = t;
+          requestAnimationFrame(frame);
+        }
+        hero.addEventListener("pointerdown", function (e) {
+          var r = hero.getBoundingClientRect();
+          addRipple(e.clientX - r.left, e.clientY - r.top, 1);
+        });
+        window.addEventListener("resize", resize);
+        resize();
+        if (!reduced) {
+          addRipple(W * 0.5, H * 0.36, 0.9);
+          requestAnimationFrame(frame);
+        }
+      })();
+    </script>
+  </body>
+</html>
