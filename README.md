@@ -89,12 +89,12 @@ design-languages/
 │   ├── fonts/                                         # ۵ فایل WOFF2 وزیرمتن ثابت (۴۰۰ تا ۹۰۰) + نمونه (specimen.png)
 │   ├── icons/                                         # ۸ فایل SVG + پیش‌نمایش (preview.png)
 │   └── screenshots/                                   # hero.png، question-screen.png، live-results.png، tokens.png، icons.png
-└── 03-Four Cubes(چهار مکعب)/
-    ├── README.md                                      # مشخصات کامل زبان «چهار مکعب»
-    ├── sample.html                                    # نمونهٔ اجراشده: سربرگ و معرفی وب‌سایت مجموعه
-    ├── fonts/                                         # ۷ فایل WOFF2 وزیرمتن ثابت و نسخ + نمونه (specimen.png)
-    ├── icons/                                         # ۷ فایل SVG (۴ واحد + ۳ مرحله) + پیش‌نمایش (preview.png)
-    └── screenshots/                                   # hero.png، plan.png، stages.png، ceremony.png، tokens.png، icons.png، buttons.png
+├── 03-Four Cubes(چهار مکعب)/
+│   ├── README.md                                      # مشخصات کامل زبان «چهار مکعب»
+│   ├── sample.html                                    # نمونهٔ اجراشده: سربرگ و معرفی وب‌سایت مجموعه
+│   ├── fonts/                                         # ۷ فایل WOFF2 وزیرمتن ثابت و نسخ + نمونه (specimen.png)
+│   ├── icons/                                         # ۷ فایل SVG (۴ واحد + ۳ مرحله) + پیش‌نمایش (preview.png)
+│   └── screenshots/                                   # hero.png، plan.png، stages.png، ceremony.png، tokens.png، icons.png، buttons.png
 ├── 04-Abu Reyhan(ابوریحان)/
 │   ├── README.md                                      # مشخصات کامل زبان «ابوریحان»
 │   ├── sample.html                                    # نمونهٔ اجراشده: صفحهٔ آیین بزرگداشت
