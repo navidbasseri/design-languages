@@ -503,6 +503,21 @@
       @media (prefers-reduced-motion: reduce) {
         .bar-fill, .opt .box::after { transition: none; }
       }
+
+      /* ---------- typography specimen ---------- */
+      .type-row { display: flex; gap: 24px; align-items: baseline; flex-wrap: wrap;
+                  padding: 18px 0; border-top: 1px solid var(--hairline); }
+      .type-row:first-child { border-top: none; padding-top: 2px; }
+      .type-label { flex: none; width: 170px; color: var(--saffron-deep);
+                    font-weight: 700; font-size: 13px; line-height: 1.9; }
+      .type-sample { flex: 1; min-width: 240px; }
+      .t-display { font-family: var(--serif); font-weight: 700; font-size: 56px; line-height: 1.4; }
+      .t-heading { font-family: var(--serif); font-weight: 700; font-size: 32px; line-height: 1.5; }
+      .t-section { font-family: var(--serif); font-weight: 700; font-size: 24px; line-height: 1.6; }
+      .t-body { font-size: 16px; font-weight: 400; }
+      .t-secondary { font-size: 16px; font-weight: 500; color: var(--ink-soft); }
+      .t-caption { font-size: 13px; color: var(--ink-soft); }
+      .t-numerals { font-weight: 800; font-size: 30px; color: var(--saffron); }
     </style>
   </head>
   <body>
@@ -521,7 +536,7 @@
         <dl class="doc-meta">
           <div><dt>محصول</dt><dd>محصول نظرسنجی — نظرسنجی و تحلیل نگرش</dd></div>
           <div><dt>نمونهٔ محتوایی</dt><dd>نظرسنجی نمونهٔ «ابزارهای کاری»</dd></div>
-          <div><dt>صفحات نمونه</dt><dd>۶ بخش: سؤال، نتایج زنده، پرامپت اصلاحی، پنجرهٔ گفت‌وگو، فیلد متنی و اعلان تأیید</dd></div>
+          <div><dt>صفحات نمونه</dt><dd>۷ بخش: سؤال، نتایج زنده، پرامپت اصلاحی، پنجرهٔ گفت‌وگو، فیلد متنی، اعلان تأیید و تایپوگرافی</dd></div>
         </dl>
       </header>
 
@@ -849,6 +864,47 @@
           <p class="q-note" style="margin-top:16px">نمایش ثابت برای مستندسازی؛ در محصول واقعی این اعلان پس از ثبت موفق ظاهر می‌شود و پس از حدود ۳ ثانیه به‌خودی‌خود محو می‌شود.</p>
         </section>
       </div>
+
+
+      <!-- ======= نمونهٔ ۷: تایپوگرافی ======= -->
+      <div class="spec-head">
+        <div class="spec-num">۰۷</div>
+        <div>
+          <h2>تایپوگرافی</h2>
+          <p>مقیاس تایپ نسخهٔ ۲ — تیترها با نسخ، متن با وزیرمتن و اعداد درشت با وزیرمتن اکسترا‌بلد؛ جداسازی فقط با خط مویین.</p>
+        </div>
+      </div>
+
+      <section class="sheet" aria-label="نمونهٔ تایپوگرافی">
+        <div class="type-row">
+          <div class="type-label">نمایشی<br>نسخ · ۷۰۰ · ۴۸ تا ۶۴</div>
+          <div class="type-sample t-display">داده، قهرمان است</div>
+        </div>
+        <div class="type-row">
+          <div class="type-label">تیتر<br>نسخ · ۷۰۰ · ۳۲</div>
+          <div class="type-sample t-heading">نتایج زندهٔ نظرسنجی</div>
+        </div>
+        <div class="type-row">
+          <div class="type-label">بخش<br>نسخ · ۷۰۰ · ۲۴</div>
+          <div class="type-sample t-section">معیارهای انتخاب ابزار کاری</div>
+        </div>
+        <div class="type-row">
+          <div class="type-label">متن<br>وزیرمتن · ۴۰۰ · ۱۶</div>
+          <div class="type-sample t-body">مهم‌ترین معیار شما در انتخاب یک ابزار کاری جدید چیست؟ پاسخ شما با موفقیت ثبت شد.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-label">متن فرعی<br>وزیرمتن · ۵۰۰ · ۱۶</div>
+          <div class="type-sample t-secondary">سؤال ۵ از ۹ — بخش معیارهای انتخاب؛ پاسخ به این سؤال الزامی است.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-label">زیرنویس<br>وزیرمتن · ۱۳</div>
+          <div class="type-sample t-caption">محصول نظرسنجی · سند داخلی · دادهٔ نمونه</div>
+        </div>
+        <div class="type-row">
+          <div class="type-label">اعداد درشت<br>وزیرمتن · ۸۰۰</div>
+          <div class="type-sample t-numerals">۱۲۸ پاسخ · ۶۸٪</div>
+        </div>
+      </section>
 
       <footer class="doc-foot">
         <span>زبان «کاغذی و پژوهشی» — نسخهٔ ۱٫۱، پیش‌نویس برای بازبینی</span>
