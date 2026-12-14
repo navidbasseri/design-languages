@@ -148,6 +148,26 @@
       .speaker .role { color: var(--blue); font-weight: 700; margin: 0 0 0.35rem; font-size: 0.98rem; }
       .speaker .bio { color: var(--muted); margin: 0; font-size: 0.93rem; }
 
+
+      /* ---------- typography ---------- */
+      .type-card { padding: 30px 30px 14px; }
+      .type-row { display: flex; gap: 22px; align-items: baseline; flex-wrap: wrap;
+                  padding: 18px 0; border-top: 1px solid var(--line); }
+      .type-row:first-child { border-top: none; padding-top: 2px; }
+      .type-label { flex: none; width: 168px; color: var(--wood-ink);
+                    font-weight: 700; font-size: 0.85rem; line-height: 1.8; }
+      .type-sample { flex: 1; min-width: 240px; }
+      .t-display { font-family: "Noto Naskh Arabic", serif; font-weight: 700;
+                   font-size: clamp(2rem, 5.5vw, 3rem); line-height: 1.5; }
+      .t-heading { font-family: "Noto Naskh Arabic", serif; font-weight: 700;
+                   font-size: clamp(1.45rem, 3.6vw, 1.9rem); line-height: 1.6; }
+      .t-subhead { font-weight: 800; font-size: 1.18rem; }
+      .t-body { font-weight: 400; }
+      .t-secondary { font-weight: 500; color: var(--muted); }
+      .t-caption { font-size: 0.85rem; color: var(--muted); }
+      .t-numerals { font-weight: 700; font-size: 1.1rem; color: var(--navy); }
+      @media (prefers-color-scheme: dark) { .t-numerals { color: var(--ink); } }
+
       /* ---------- quote ---------- */
       .quote {
         margin-top: 54px; background: var(--navy); color: #F6F0E4;
@@ -278,6 +298,46 @@
             <p class="role">نوآوری؛ از ایده تا اثر</p>
             <p class="bio">مسیر تبدیل ایده‌های پژوهشی به دستاوردهای کاربردی شرح داده می‌شود.</p>
           </article>
+        </div>
+      </section>
+
+      <svg class="divider" viewBox="0 0 800 92" aria-hidden="true"><path d="M24,72 Q400,98 776,72" fill="none" stroke="#E9C25A" stroke-width="1.5" opacity="0.5"/><path d="M24,20 Q400,-6 776,20" fill="none" stroke="#437FB2" stroke-width="1.5" opacity="0.45"/><use href="#star8" transform="translate(40 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(69 46) scale(0.55)" style="color:#437FB2"/><use href="#star8" transform="translate(98 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(127 46) scale(0.55)" style="color:#437FB2"/><use href="#star8" transform="translate(156 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(185 46) scale(0.55)" style="color:#437FB2"/><use href="#star8" transform="translate(214 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(243 46) scale(0.55)" style="color:#437FB2"/><use href="#star8" transform="translate(272 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(301 46) scale(0.55)" style="color:#437FB2"/><use href="#star8" transform="translate(330 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(469 46) scale(0.55)" style="color:#437FB2"/><use href="#star8" transform="translate(498 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(527 46) scale(0.55)" style="color:#437FB2"/><use href="#star8" transform="translate(556 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(585 46) scale(0.55)" style="color:#437FB2"/><use href="#star8" transform="translate(614 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(643 46) scale(0.55)" style="color:#437FB2"/><use href="#star8" transform="translate(672 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(701 46) scale(0.55)" style="color:#437FB2"/><use href="#star8" transform="translate(730 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(759 46) scale(0.55)" style="color:#437FB2"/><circle cx="400" cy="46" r="41" fill="#FFFDF6" stroke="#E9C25A" stroke-width="2"/><circle cx="400" cy="46" r="32" fill="none" stroke="#437FB2" stroke-width="1.2"/><circle cx="400" cy="46" r="25" fill="none" stroke="#57262A" stroke-width="1" opacity="0.55"/><use href="#toranj" transform="translate(400 46) scale(0.95)"/></svg>
+
+      <section aria-labelledby="type-h">
+        <div class="sec-head">
+          <svg class="toranj-ic" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#toranj"/></svg>
+          <h2 class="naskh" id="type-h">حروف و تایپوگرافی</h2>
+          <p>تیترهای تشریفاتی با نسخ و متن با وزیرمتن نوشته می‌شود؛ اعداد در سراسر صفحه فارسی‌اند.</p>
+        </div>
+        <div class="card type-card">
+          <div class="type-row">
+            <div class="type-label">تیتر تشریفاتی<br>نسخ · ۷۰۰</div>
+            <div class="type-sample t-display">دانش، چراغ راه آینده است</div>
+          </div>
+          <div class="type-row">
+            <div class="type-label">تیتر بخش<br>نسخ · ۷۰۰</div>
+            <div class="type-sample t-heading">آیین بزرگداشت پژوهشگران</div>
+          </div>
+          <div class="type-row">
+            <div class="type-label">تیتر کوچک<br>وزیرمتن · ۸۰۰</div>
+            <div class="type-sample t-subhead">برنامهٔ آیین و معرفی سخنرانان</div>
+          </div>
+          <div class="type-row">
+            <div class="type-label">متن بدنه<br>وزیرمتن · ۴۰۰</div>
+            <div class="type-sample t-body">این مراسم برای پاسداشت کوشش‌های علمی پژوهشگران برگزار می‌شود و حضور شما موجب امتنان است.</div>
+          </div>
+          <div class="type-row">
+            <div class="type-label">توضیح فرعی<br>وزیرمتن · ۵۰۰</div>
+            <div class="type-sample t-secondary">برنامهٔ این مراسم در چهار بخش برگزار می‌شود.</div>
+          </div>
+          <div class="type-row">
+            <div class="type-label">زیرنویس<br>وزیرمتن · ۴۰۰</div>
+            <div class="type-sample t-caption">پیش‌نمایش زبان طراحی ابوریحان · دادهٔ نمونه</div>
+          </div>
+          <div class="type-row">
+            <div class="type-label">اعداد فارسی</div>
+            <div class="type-sample t-numerals">۲۷ آذر ۱۴۰۵ · ساعت ۹ تا ۱۲ · دوازده صراحی</div>
+          </div>
         </div>
       </section>
     </main>
