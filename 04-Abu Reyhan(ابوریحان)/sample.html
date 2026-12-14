@@ -168,6 +168,22 @@
       .t-numerals { font-weight: 700; font-size: 1.1rem; color: var(--navy); }
       @media (prefers-color-scheme: dark) { .t-numerals { color: var(--ink); } }
 
+
+      /* ---------- news ---------- */
+      .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+      .news-card { position: relative; padding: 28px 24px 24px; border-radius: 32px; }
+      .news-date { display: inline-block; font-size: 0.8rem; font-weight: 700;
+                   color: var(--wood-ink); border: 1px solid var(--gold);
+                   border-radius: 999px; padding: 0.05rem 0.75rem;
+                   background: var(--chip); line-height: 1.8; margin-bottom: 12px; }
+      .news-card h3 { font-family: "Noto Naskh Arabic", serif; font-size: 1.28rem;
+                      margin: 0 0 0.3rem; line-height: 1.7; }
+      .news-card p { color: var(--muted); margin: 0 0 1rem; font-size: 0.95rem; }
+      .news-more { color: var(--blue); font-weight: 700; text-decoration: none; font-size: 0.95rem; }
+      .news-more:hover { text-decoration: underline; }
+      .news-card.announce { border-color: rgba(224, 27, 50, 0.45); }
+      .news-card.announce .news-date { color: var(--red); border-color: rgba(224, 27, 50, 0.45); }
+
       /* ---------- quote ---------- */
       .quote {
         margin-top: 54px; background: var(--navy); color: #F6F0E4;
@@ -338,6 +354,36 @@
             <div class="type-label">اعداد فارسی</div>
             <div class="type-sample t-numerals">۲۷ آذر ۱۴۰۵ · ساعت ۹ تا ۱۲ · دوازده صراحی</div>
           </div>
+        </div>
+      </section>
+
+      <svg class="divider" viewBox="0 0 800 92" aria-hidden="true"><path d="M24,72 Q400,98 776,72" fill="none" stroke="#E9C25A" stroke-width="1.5" opacity="0.5"/><path d="M24,20 Q400,-6 776,20" fill="none" stroke="#437FB2" stroke-width="1.5" opacity="0.45"/><use href="#star8" transform="translate(40 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(69 46) scale(0.55)" style="color:#437FB2"/><use href="#star8" transform="translate(98 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(127 46) scale(0.55)" style="color:#437FB2"/><use href="#star8" transform="translate(156 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(185 46) scale(0.55)" style="color:#437FB2"/><use href="#star8" transform="translate(214 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(243 46) scale(0.55)" style="color:#437FB2"/><use href="#star8" transform="translate(272 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(301 46) scale(0.55)" style="color:#437FB2"/><use href="#star8" transform="translate(330 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(469 46) scale(0.55)" style="color:#437FB2"/><use href="#star8" transform="translate(498 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(527 46) scale(0.55)" style="color:#437FB2"/><use href="#star8" transform="translate(556 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(585 46) scale(0.55)" style="color:#437FB2"/><use href="#star8" transform="translate(614 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(643 46) scale(0.55)" style="color:#437FB2"/><use href="#star8" transform="translate(672 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(701 46) scale(0.55)" style="color:#437FB2"/><use href="#star8" transform="translate(730 46) scale(0.85)" style="color:#C9973F"/><use href="#star8" transform="translate(759 46) scale(0.55)" style="color:#437FB2"/><circle cx="400" cy="46" r="41" fill="#FFFDF6" stroke="#E9C25A" stroke-width="2"/><circle cx="400" cy="46" r="32" fill="none" stroke="#437FB2" stroke-width="1.2"/><circle cx="400" cy="46" r="25" fill="none" stroke="#57262A" stroke-width="1" opacity="0.55"/><use href="#toranj" transform="translate(400 46) scale(0.95)"/></svg>
+
+      <section aria-labelledby="news-h">
+        <div class="sec-head">
+          <svg class="toranj-ic" viewBox="-24 -24 48 48" aria-hidden="true"><use href="#toranj"/></svg>
+          <h2 class="naskh" id="news-h">اخبار و اطلاعیه‌ها</h2>
+          <p>تازه‌ترین خبرها و اطلاعیه‌های مربوط به آیین، به ترتیب تاریخ انتشار.</p>
+        </div>
+        <div class="news-grid">
+          <article class="card news-card">
+            <span class="news-date">۲۰ آذر ۱۴۰۵</span>
+            <h3>فراخوان ثبت‌نام آیین بزرگداشت پژوهشگران</h3>
+            <p>ثبت‌نام برای حضور در آیین بزرگداشت پژوهشگران آغاز شد؛ علاقه‌مندان می‌توانند تا پایان آذر نام‌نویسی کنند.</p>
+            <a class="news-more" href="#">ادامهٔ خبر</a>
+          </article>
+          <article class="card news-card">
+            <span class="news-date">۲۲ آذر ۱۴۰۵</span>
+            <h3>برنامهٔ سخنرانی‌های آیین اعلام شد</h3>
+            <p>سخنرانی کلیدی و برنامهٔ چهار بخش آیین، همراه با معرفی سخنرانان، منتشر شد.</p>
+            <a class="news-more" href="#">ادامهٔ خبر</a>
+          </article>
+          <article class="card news-card announce">
+            <span class="news-date">اطلاعیهٔ مهم</span>
+            <h3>تغییر ساعت برگزاری آیین</h3>
+            <p>به آگاهی می‌رساند ساعت برگزاری آیین به ۹ تا ۱۲ تغییر یافته است؛ از همراهی شما سپاسگزاریم.</p>
+            <a class="news-more" href="#">ادامهٔ اطلاعیه</a>
+          </article>
         </div>
       </section>
     </main>
