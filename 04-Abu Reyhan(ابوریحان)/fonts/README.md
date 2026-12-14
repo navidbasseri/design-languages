@@ -11,10 +11,13 @@
 | فایل | خانواده | وزن | زیرمجموعه |
 |---|---|---|---|
 | [`NotoNaskhArabic-Bold.woff2`](./NotoNaskhArabic-Bold.woff2) | Noto Naskh Arabic | ۷۰۰ (Bold) | عربی |
+| [`NotoNaskhArabic-Bold-Latin.woff2`](./NotoNaskhArabic-Bold-Latin.woff2) | Noto Naskh Arabic | ۷۰۰ (Bold) | لاتین |
 | [`Vazirmatn-Variable.woff2`](./Vazirmatn-Variable.woff2) | Vazirmatn | ۱۰۰ تا ۹۰۰ (متغیر) | عربی + لاتین |
+| [`Vazirmatn-Variable-Latin.woff2`](./Vazirmatn-Variable-Latin.woff2) | Vazirmatn | ۱۰۰ تا ۹۰۰ (متغیر) | لاتین |
 
 ## چند نکته
 
 - نسخ فقط برای تیترهای تشریفاتی به کار می‌رود (تیتر اصلی، تیتر بخش‌ها، نام سخنرانان، نقل‌قول)؛ متن بدنه و تیترهای کوچک با وزیرمتن نوشته می‌شوند.
 - اعداد در سراسر صفحه فارسی نوشته می‌شوند.
+- فایل‌های لاتین فقط حروف و نشانه‌های لاتین را دارند؛ برای متن فارسی از فایل‌های اصلی استفاده می‌شود.
 - نام فایل‌ها از قرارداد `خانواده-وزن-زیرمجموعه.woff2` پیروی می‌کند.
