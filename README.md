@@ -76,25 +76,25 @@ design-languages/
 ├── 00-Archive(آرشیو زبان‌های طراحی)/
 │   ├── README.md                                      # دفتر ثبت — فهرست ورودی‌ها و شماره‌گذاری
 │   ├── index.html                                     # آرشیو زبان‌های طراحی — دفتر ثبت همهٔ زبان‌ها
-│   └── screenshots/                                   # hero.png، entries-overview.png، entry-paper-v2.png
+│   └── screenshots/                                   # hero.png، entries-overview.png، entry-paper-v2.png، entry-abw-reyhan.png
 ├── 01-Paper Editorial(کاغذی و پژوهشی)/
 │   ├── README.md                                      # مشخصات کامل زبان «کاغذی و پژوهشی» (نسخهٔ ۱ و ۲)
 │   ├── sample.html                                    # نمونهٔ اجراشده: صفحهٔ سؤال + نتایج زنده + پرامپت اصلاحی
 │   ├── fonts/                                         # ۴ فایل WOFF2 وزیرمتن و نسخ (عربی و لاتین) + نمونه (specimen.png)
 │   ├── icons/                                         # ۸ فایل SVG + پیش‌نمایش (preview.png)
-│   └── screenshots/                                   # hero.png، question-screen.png، live-results.png، prompt.png، tokens.png، icons.png
+│   └── screenshots/                                   # hero.png، question-screen.png، live-results.png، prompt.png، dialog.png، text-field.png، toast.png، tokens.png، icons.png
 ├── 02-Bright But New(روشن ولی نو)/
 │   ├── README.md                                      # مشخصات کامل زبان «روشن ولی نو»
 │   ├── sample.html                                    # نمونهٔ اجراشده: صفحهٔ سؤال + نتایج زنده
 │   ├── fonts/                                         # ۵ فایل WOFF2 وزیرمتن ثابت (۴۰۰ تا ۹۰۰) + نمونه (specimen.png)
 │   ├── icons/                                         # ۸ فایل SVG + پیش‌نمایش (preview.png)
-│   └── screenshots/                                   # hero.png، question-screen.png، live-results.png، tokens.png، icons.png
+│   └── screenshots/                                   # hero.png، question-screen.png، live-results.png، dialog.png، text-field.png، toast.png، tokens.png، icons.png
 ├── 03-Four Cubes(چهار مکعب)/
 │   ├── README.md                                      # مشخصات کامل زبان «چهار مکعب»
 │   ├── sample.html                                    # نمونهٔ اجراشده: سربرگ و معرفی وب‌سایت مجموعه
 │   ├── fonts/                                         # ۷ فایل WOFF2 وزیرمتن ثابت و نسخ + نمونه (specimen.png)
 │   ├── icons/                                         # ۷ فایل SVG (۴ واحد + ۳ مرحله) + پیش‌نمایش (preview.png)
-│   └── screenshots/                                   # hero.png، plan.png، stages.png، ceremony.png، tokens.png، icons.png، buttons.png
+│   └── screenshots/                                   # hero.png، plan.png، stages.png، ceremony.png، header-footer.png، dialog.png، text-field.png، toast.png، tokens.png، icons.png، buttons.png
 ├── 04-Abu Reyhan(ابوریحان)/
 │   ├── README.md                                      # مشخصات کامل زبان «ابوریحان»
 │   ├── sample.html                                    # نمونهٔ اجراشده: صفحهٔ آیین بزرگداشت
