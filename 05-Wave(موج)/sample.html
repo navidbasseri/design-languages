@@ -866,13 +866,19 @@
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           if (reduced) drawStill();
         }
+        /* مرکز حلقه‌های ثابت (۸۰۰، ۳۲۰ در قاب ۱۶۰۰×۹۰۰) پس از برش slice کجا می‌نشیند؛
+           موج زنده دقیقاً از همان نقطه آغاز می‌شود تا هر دو هم‌مرکز باشند. */
+        function centerPoint() {
+          var s = Math.max(W / 1600, H / 900);
+          return { x: W / 2, y: (H - 900 * s) / 2 + 320 * s };
+        }
         function addRipple(x, y, strength) {
           ripples.push({ x: x, y: y, r: 2, alpha: strength || 0.9, rings: 5 });
           if (ripples.length > 14) ripples.shift();
         }
         function drawStill() {
           ctx.clearRect(0, 0, W, H);
-          var cx = W * 0.5, cy = H * 0.36;
+          var c = centerPoint(), cx = c.x, cy = c.y;
           for (var r = 14; r < MAX_R; r += 26) {
             ctx.beginPath();
             ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -886,7 +892,8 @@
           ctx.clearRect(0, 0, W, H);
           if (t - dripAt > 3400) {
             dripAt = t;
-            addRipple(W * 0.5 + (Math.random() * 30 - 15), H * 0.36 + (Math.random() * 16 - 8), 0.75);
+            var c = centerPoint();
+            addRipple(c.x, c.y, 0.75);
           }
           ripples = ripples.filter(function (rp) { return rp.alpha > 0.01 && rp.r < MAX_R; });
           ripples.forEach(function (rp) {
@@ -914,7 +921,8 @@
         window.addEventListener("resize", resize);
         resize();
         if (!reduced) {
-          addRipple(W * 0.5, H * 0.36, 0.9);
+          var c0 = centerPoint();
+          addRipple(c0.x, c0.y, 0.9);
           requestAnimationFrame(frame);
         }
       })();
