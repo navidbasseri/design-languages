@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشبک — زبان طراحی نور و شبکه</title>
+<style>
+@font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Variable.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'Noto Naskh Arabic';src:url(fonts/NotoNaskhArabic-Bold.woff2) format('woff2');font-weight:700}
+:root{
+  --amber:#f5a623; --glow:#ffd98a; --sunset:#e8762c; --clay:#c9a87c;
+  --wall:#efe3d0; --wall-deep:#e2d0b4; --ink:#3a2a1a; --dusk:#2c3e5d; --dusk-deep:#1c2942;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--wall);color:var(--ink);line-height:1.9}
+h1,h2,h3{font-family:'Noto Naskh Arabic',serif;line-height:1.5}
+/* ---------- hero: غروب و چراغ ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;padding:72px 24px 96px;
+  background:linear-gradient(180deg,#7fa3c8 0%,#d9b98a 42%,#f2a65a 68%,#e8762c 100%)}
+.hero .sun{position:absolute;bottom:64px;left:12%;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,#fff7e0 0%,#ffe9a8 45%,rgba(255,190,90,.0) 72%)}
+.hero .skyline{position:absolute;bottom:0;left:0;right:0;height:70px;
+  background:linear-gradient(180deg,rgba(58,42,26,0),rgba(58,42,26,.55))}
+.hero .lamp{position:absolute;bottom:0;right:8%;height:340px;opacity:.92}
+.hero .inner{position:relative;max-width:880px;margin:0 auto}
+.hero .kicker{font-size:14px;letter-spacing:.5px;color:#fff3d6}
+.hero h1{font-size:64px;margin:8px 0 4px;text-shadow:0 2px 18px rgba(120,60,0,.35)}
+.hero .tag{font-size:20px;color:#fff8ea;max-width:560px}
+.hero .cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px}
+.btn-solid{background:var(--dusk);color:#fff}
+.btn-ghost{border:2px solid rgba(255,255,255,.85);color:#fff}
+/* ---------- نوار مشبک: نقش نور روی دیوار ---------- */
+.lattice{height:120px;background-color:var(--wall-deep);
+  background-image:
+    radial-gradient(ellipse 26px 16px at 50% 50%,rgba(255,217,138,.95) 0%,rgba(245,166,35,.55) 55%,rgba(245,166,35,0) 78%);
+  background-size:64px 44px;background-position:0 0}
+.lattice.offset{background-position:32px 22px}
+section{max-width:880px;margin:0 auto;padding:56px 24px 8px}
+.sec-label{color:var(--sunset);font-weight:700;font-size:14px}
+section h2{font-size:34px;margin-bottom:10px}
+section p{max-width:680px}
+.rule{height:3px;width:72px;background:var(--amber);border-radius:2px;margin:14px 0 22px}
+/* ---------- پالت ---------- */
+.palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:8px}
+.swatch{border-radius:14px;padding:18px 14px 12px;min-height:104px;display:flex;flex-direction:column;justify-content:flex-end;
+  box-shadow:0 4px 14px rgba(58,42,26,.14)}
+.swatch b{font-size:16px}.swatch span{font-size:13px;opacity:.85;direction:ltr;text-align:right}
+/* ---------- کارت‌ها ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:8px}
+.card{background:#fbf4e6;border:1px solid #e6d3ae;border-top:4px solid var(--amber);border-radius:16px;padding:22px;
+  box-shadow:0 6px 18px rgba(58,42,26,.08)}
+.card h3{font-size:21px;margin-bottom:6px}
+.card .num{font-family:'Noto Naskh Arabic',serif;font-size:38px;color:var(--sunset);line-height:1.2}
+/* ---------- تایپوگرافی ---------- */
+.type-spec{background:#fbf4e6;border:1px solid #e6d3ae;border-radius:16px;padding:26px;margin-top:8px}
+.type-spec .big{font-family:'Noto Naskh Arabic',serif;font-size:44px;line-height:1.6}
+.type-spec .mid{font-size:20px;font-weight:700}
+.type-spec .small{font-size:15px;color:#6b5638}
+/* ---------- بخش تیره: دم غروب ---------- */
+.dusk{margin-top:64px;background:linear-gradient(180deg,var(--dusk),var(--dusk-deep));color:#f3e9d2}
+.dusk .inner{max-width:880px;margin:0 auto;padding:56px 24px 64px}
+.dusk h2{color:var(--glow)}
+.dusk .lattice-dark{height:88px;margin-bottom:28px;border-radius:14px;background-color:rgba(255,255,255,.04);
+  background-image:radial-gradient(ellipse 24px 15px at 50% 50%,rgba(255,217,138,.9) 0%,rgba(245,166,35,.4) 55%,rgba(245,166,35,0) 78%);
+  background-size:60px 42px}
+footer{max-width:880px;margin:0 auto;padding:36px 24px 56px;color:#6b5638;font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="sun"></div>
+  <svg class="lamp" viewBox="0 0 80 340" aria-hidden="true">
+    <rect x="36" y="120" width="8" height="220" fill="#22304a"/>
+    <path d="M40 6 L66 44 L14 44 Z" fill="#22304a"/>
+    <path d="M20 44 L60 44 L52 108 L28 108 Z" fill="#ffd98a"/>
+    <circle cx="40" cy="78" r="13" fill="#fff3cf"/>
+    <rect x="24" y="108" width="32" height="12" rx="3" fill="#22304a"/>
+    <path d="M18 340 L62 340 L48 316 L32 316 Z" fill="#22304a"/>
+  </svg>
+  <div class="skyline"></div>
+  <div class="inner">
+    <div class="kicker">زبان طراحی · نمونهٔ صفحه</div>
+    <h1>مشبک</h1>
+    <p class="tag">نور گرم غروب که از شبکه می‌گذرد و روی دیوار خاکی نقش می‌اندازد. هر صفحه یک منبع نور دارد و نقش‌ها از همان‌جا پخش می‌شوند.</p>
+    <div class="cta">
+      <a class="btn btn-solid" href="#palette">دیدن رنگ‌ها</a>
+      <a class="btn btn-ghost" href="#use">کاربردها</a>
+    </div>
+  </div>
+</header>
+
+<div class="lattice"></div>
+
+<section id="palette">
+  <div class="sec-label">۰۱ · رنگ</div>
+  <h2>پالت غروب و دیوار</h2>
+  <div class="rule"></div>
+  <p>پس‌زمینه همیشه خاکی و گرم است، نه سفید سرد. کهربایی رنگ نور است و فقط جایی می‌آید که نور می‌تابد؛ آبی دم غروب برای تضاد و متن‌های مهم نگه داشته می‌شود.</p>
+  <div class="palette">
+    <div class="swatch" style="background:#f5a623;color:#3a2a1a"><b>کهربایی نور</b><span>#F5A623</span></div>
+    <div class="swatch" style="background:#ffd98a;color:#3a2a1a"><b>تابش</b><span>#FFD98A</span></div>
+    <div class="swatch" style="background:#e8762c;color:#fff"><b>نارنجی غروب</b><span>#E8762C</span></div>
+    <div class="swatch" style="background:#efe3d0;color:#3a2a1a"><b>دیوار خاکی</b><span>#EFE3D0</span></div>
+    <div class="swatch" style="background:#2c3e5d;color:#fff"><b>آبی دم غروب</b><span>#2C3E5D</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">۰۲ · تایپوگرافی</div>
+  <h2>عنوان گرم، متن خوانا</h2>
+  <div class="rule"></div>
+  <div class="type-spec">
+    <div class="big">نور از مشبک می‌گذرد</div>
+    <div class="mid">عنوان‌های میانی با وزیرمتن درشت</div>
+    <p class="small">متن بدنه وزیرمتن است؛ عنوان‌های اصلی نوتو نسخ عربی درشت، تا گرمای دست‌نویس و معماری سنتی حفظ شود و خوانایی متن‌های بلند از دست نرود.</p>
+  </div>
+</section>
+
+<section id="use">
+  <div class="sec-label">۰۳ · اجزا</div>
+  <h2>کارت و عدد</h2>
+  <div class="rule"></div>
+  <div class="cards">
+    <div class="card"><div class="num">۱۲</div><h3>رویداد این فصل</h3><p>کارت‌ها روی زمینهٔ کرم با لبهٔ کهربایی می‌نشینند؛ سایه نرم است، مثل نور عصر روی دیوار.</p></div>
+    <div class="card"><div class="num">۴۸</div><h3>مکان دیدنی</h3><p>عددها با نسخ درشت و نارنجی غروب می‌آیند تا چشم اول آن‌ها را بگیرد.</p></div>
+    <div class="card"><div class="num">۷</div><h3>مسیر پیاده‌روی</h3><p>دکمهٔ اصلی آبی دم غروب است؛ تنها رنگ سرد صفحه، برای اینکه عمل از تزئین جدا شود.</p></div>
+  </div>
+</section>
+
+<div class="dusk">
+  <div class="inner">
+    <div class="lattice-dark"></div>
+    <h2>حالت تیره: پس از غروب</h2>
+    <p>وقتی خورشید رفت، صفحه آبی دم غروب می‌شود و نقش مشبک مثل نور چراغ روی دیوار می‌ماند. این حالت برای بخش‌های پایانی، پانویس و صفحه‌های شبانه است؛ نه برای متن بلند.</p>
+  </div>
+</div>
+
+<footer>مشبک — زبان طراحی نور و شبکه · نمونهٔ اولیه برای تأیید</footer>
+
+</body>
+</html>
