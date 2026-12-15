@@ -57,28 +57,7 @@ section p{max-width:680px}
 /* ---------- بخش تیره: دم غروب ---------- */
 .dusk{position:relative;margin-top:64px;overflow:hidden;color:#f3e9d2;
   background:linear-gradient(180deg,var(--dusk),var(--dusk-deep))}
-.dusk::before{content:"";position:absolute;inset:-40px;pointer-events:none;filter:blur(6px);
-  background-image:
-    radial-gradient(ellipse 90px 54px at 12% 18%,rgba(255,224,160,0.55) 0%,rgba(245,166,35,0.25) 55%,rgba(245,166,35,0) 78%),
-    radial-gradient(ellipse 64px 40px at 26% 10%,rgba(255,224,160,0.42) 0%,rgba(245,166,35,0.19) 55%,rgba(245,166,35,0) 78%),
-    radial-gradient(ellipse 110px 66px at 38% 26%,rgba(255,224,160,0.50) 0%,rgba(245,166,35,0.23) 55%,rgba(245,166,35,0) 78%),
-    radial-gradient(ellipse 58px 36px at 55% 14%,rgba(255,224,160,0.38) 0%,rgba(245,166,35,0.17) 55%,rgba(245,166,35,0) 78%),
-    radial-gradient(ellipse 96px 58px at 68% 30%,rgba(255,224,160,0.48) 0%,rgba(245,166,35,0.22) 55%,rgba(245,166,35,0) 78%),
-    radial-gradient(ellipse 70px 44px at 82% 16%,rgba(255,224,160,0.40) 0%,rgba(245,166,35,0.18) 55%,rgba(245,166,35,0) 78%),
-    radial-gradient(ellipse 60px 38px at 92% 34%,rgba(255,224,160,0.34) 0%,rgba(245,166,35,0.15) 55%,rgba(245,166,35,0) 78%),
-    radial-gradient(ellipse 66px 42px at 8% 44%,rgba(255,224,160,0.36) 0%,rgba(245,166,35,0.16) 55%,rgba(245,166,35,0) 78%),
-    radial-gradient(ellipse 100px 62px at 22% 52%,rgba(255,224,160,0.44) 0%,rgba(245,166,35,0.20) 55%,rgba(245,166,35,0) 78%),
-    radial-gradient(ellipse 62px 40px at 44% 46%,rgba(255,224,160,0.34) 0%,rgba(245,166,35,0.15) 55%,rgba(245,166,35,0) 78%),
-    radial-gradient(ellipse 88px 54px at 60% 58%,rgba(255,224,160,0.40) 0%,rgba(245,166,35,0.18) 55%,rgba(245,166,35,0) 78%),
-    radial-gradient(ellipse 64px 40px at 78% 52%,rgba(255,224,160,0.32) 0%,rgba(245,166,35,0.14) 55%,rgba(245,166,35,0) 78%),
-    radial-gradient(ellipse 80px 50px at 90% 66%,rgba(255,224,160,0.30) 0%,rgba(245,166,35,0.14) 55%,rgba(245,166,35,0) 78%),
-    radial-gradient(ellipse 72px 46px at 16% 74%,rgba(255,224,160,0.28) 0%,rgba(245,166,35,0.13) 55%,rgba(245,166,35,0) 78%),
-    radial-gradient(ellipse 92px 56px at 36% 82%,rgba(255,224,160,0.30) 0%,rgba(245,166,35,0.14) 55%,rgba(245,166,35,0) 78%),
-    radial-gradient(ellipse 60px 38px at 58% 78%,rgba(255,224,160,0.26) 0%,rgba(245,166,35,0.12) 55%,rgba(245,166,35,0) 78%),
-    radial-gradient(ellipse 84px 52px at 80% 84%,rgba(255,224,160,0.26) 0%,rgba(245,166,35,0.12) 55%,rgba(245,166,35,0) 78%),
-    radial-gradient(ellipse 52px 34px at 48% 66%,rgba(255,224,160,0.24) 0%,rgba(245,166,35,0.11) 55%,rgba(245,166,35,0) 78%);
-  -webkit-mask-image:radial-gradient(ellipse 88% 92% at 50% 42%,#000 42%,transparent 96%);
-          mask-image:radial-gradient(ellipse 88% 92% at 50% 42%,#000 42%,transparent 96%)}
+.dusk-light{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .dusk .inner{position:relative}
 .dusk .inner{max-width:880px;margin:0 auto;padding:56px 24px 64px}
 .dusk h2{color:var(--glow)}
@@ -147,6 +126,7 @@ footer{max-width:880px;margin:0 auto;padding:36px 24px 56px;color:#6b5638;font-s
 </section>
 
 <div class="dusk">
+  <svg class="dusk-light" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter><radialGradient id="src" cx="0" cy="0" r="1"><stop offset="0" stop-color="#f5a623" stop-opacity=".45"/><stop offset="1" stop-color="#f5a623" stop-opacity="0"/></radialGradient></defs><rect width="620" height="520" fill="url(#src)"/><g filter="url(#soft)"><polygon points="89,144 149,139 205,174 237,214 177,219 118,182" fill="#ffd98a" opacity="0.80"/><polygon points="24,-38 72,-43 119,-18 147,12 99,16 50,-10" fill="#ffd98a" opacity="0.48"/><polygon points="32,57 77,54 123,76 151,101 107,104 59,81" fill="#ffd98a" opacity="0.64"/><polygon points="113,149 165,157 213,195 238,233 186,225 136,184" fill="#ffd98a" opacity="0.71"/><polygon points="131,7 211,9 273,66 301,127 221,125 157,64" fill="#ffd98a" opacity="0.78"/><polygon points="42,117 112,105 183,138 227,180 157,192 82,156" fill="#ffd98a" opacity="0.67"/><polygon points="190,-17 246,-28 303,-2 337,33 281,43 222,15" fill="#ffd98a" opacity="0.61"/><polygon points="-27,123 50,107 122,146 162,198 86,215 11,172" fill="#ffd98a" opacity="0.45"/><polygon points="-39,56 9,54 56,79 85,107 38,110 -12,83" fill="#ffd98a" opacity="0.59"/><polygon points="79,8 142,4 208,35 248,72 185,76 116,42" fill="#ffd98a" opacity="0.69"/><polygon points="242,29 288,16 335,35 364,63 318,76 269,55" fill="#ffd98a" opacity="0.41"/><polygon points="234,52 273,44 312,62 335,85 297,93 256,74" fill="#ffd98a" opacity="0.46"/><polygon points="400,115 450,101 502,122 534,153 484,167 430,144" fill="#ffd98a" opacity="0.40"/><polygon points="381,339 430,346 467,384 483,423 435,415 396,374" fill="#ffd98a" opacity="0.35"/><polygon points="136,186 185,181 236,205 267,234 217,240 164,213" fill="#ffd98a" opacity="0.43"/><polygon points="229,74 274,83 311,118 330,152 285,143 246,106" fill="#ffd98a" opacity="0.48"/><polygon points="329,251 368,249 404,272 425,298 385,301 348,276" fill="#ffd98a" opacity="0.42"/><polygon points="449,151 496,146 536,174 557,209 510,214 468,183" fill="#ffd98a" opacity="0.52"/><polygon points="317,151 357,150 394,174 415,201 375,202 336,176" fill="#ffd98a" opacity="0.51"/><polygon points="396,299 430,292 464,306 486,325 452,332 416,317" fill="#ffd98a" opacity="0.26"/><polygon points="479,317 508,314 537,329 555,348 525,350 495,334" fill="#ffd98a" opacity="0.36"/><polygon points="672,294 709,296 741,322 757,350 719,348 686,320" fill="#ffd98a" opacity="0.28"/><polygon points="584,227 622,221 659,241 680,265 642,271 604,250" fill="#ffd98a" opacity="0.32"/><polygon points="510,210 538,207 564,224 579,244 550,246 523,228" fill="#ffd98a" opacity="0.21"/><polygon points="528,331 560,331 585,352 597,375 566,375 540,352" fill="#ffd98a" opacity="0.24"/><polygon points="658,305 690,307 719,327 734,349 703,348 673,326" fill="#ffd98a" opacity="0.33"/><polygon points="688,315 705,315 720,325 729,337 712,337 695,326" fill="#ffd98a" opacity="0.21"/><polygon points="753,345 771,343 789,353 800,364 782,366 763,356" fill="#ffd98a" opacity="0.20"/><polygon points="636,386 653,387 668,399 677,410 660,409 644,397" fill="#ffd98a" opacity="0.13"/><polygon points="727,332 755,332 776,351 786,372 758,372 736,352" fill="#ffd98a" opacity="0.20"/></g></svg>
   <div class="inner">
     <h2>حالت تیره: پس از غروب</h2>
     <p>وقتی خورشید رفت، صفحه آبی دم غروب می‌شود و نقش مشبک مثل نور چراغ روی دیوار می‌ماند. این حالت برای بخش‌های پایانی، پانویس و صفحه‌های شبانه است؛ نه برای متن بلند.</p>
