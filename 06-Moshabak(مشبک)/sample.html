@@ -55,7 +55,14 @@ section p{max-width:680px}
 .type-spec .mid{font-size:20px;font-weight:700}
 .type-spec .small{font-size:15px;color:#6b5638}
 /* ---------- بخش تیره: دم غروب ---------- */
-.dusk{margin-top:64px;background:linear-gradient(180deg,var(--dusk),var(--dusk-deep));color:#f3e9d2}
+.dusk{position:relative;margin-top:64px;overflow:hidden;color:#f3e9d2;
+  background:linear-gradient(180deg,var(--dusk),var(--dusk-deep))}
+.dusk::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(ellipse 30px 19px at 50% 50%,rgba(255,217,138,.5) 0%,rgba(245,166,35,.22) 55%,rgba(245,166,35,0) 80%);
+  background-size:72px 52px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 72%);
+          mask-image:linear-gradient(180deg,#000 0%,transparent 72%)}
+.dusk .inner{position:relative}
 .dusk .inner{max-width:880px;margin:0 auto;padding:56px 24px 64px}
 .dusk h2{color:var(--glow)}
 footer{max-width:880px;margin:0 auto;padding:36px 24px 56px;color:#6b5638;font-size:14px}
