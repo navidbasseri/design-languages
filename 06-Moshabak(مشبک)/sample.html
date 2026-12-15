@@ -57,11 +57,28 @@ section p{max-width:680px}
 /* ---------- بخش تیره: دم غروب ---------- */
 .dusk{position:relative;margin-top:64px;overflow:hidden;color:#f3e9d2;
   background:linear-gradient(180deg,var(--dusk),var(--dusk-deep))}
-.dusk::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:radial-gradient(ellipse 30px 19px at 50% 50%,rgba(255,217,138,.5) 0%,rgba(245,166,35,.22) 55%,rgba(245,166,35,0) 80%);
-  background-size:72px 52px;
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 72%);
-          mask-image:linear-gradient(180deg,#000 0%,transparent 72%)}
+.dusk::before{content:"";position:absolute;inset:-40px;pointer-events:none;filter:blur(6px);
+  background-image:
+    radial-gradient(ellipse 90px 54px at 12% 18%,rgba(255,224,160,0.55) 0%,rgba(245,166,35,0.25) 55%,rgba(245,166,35,0) 78%),
+    radial-gradient(ellipse 64px 40px at 26% 10%,rgba(255,224,160,0.42) 0%,rgba(245,166,35,0.19) 55%,rgba(245,166,35,0) 78%),
+    radial-gradient(ellipse 110px 66px at 38% 26%,rgba(255,224,160,0.50) 0%,rgba(245,166,35,0.23) 55%,rgba(245,166,35,0) 78%),
+    radial-gradient(ellipse 58px 36px at 55% 14%,rgba(255,224,160,0.38) 0%,rgba(245,166,35,0.17) 55%,rgba(245,166,35,0) 78%),
+    radial-gradient(ellipse 96px 58px at 68% 30%,rgba(255,224,160,0.48) 0%,rgba(245,166,35,0.22) 55%,rgba(245,166,35,0) 78%),
+    radial-gradient(ellipse 70px 44px at 82% 16%,rgba(255,224,160,0.40) 0%,rgba(245,166,35,0.18) 55%,rgba(245,166,35,0) 78%),
+    radial-gradient(ellipse 60px 38px at 92% 34%,rgba(255,224,160,0.34) 0%,rgba(245,166,35,0.15) 55%,rgba(245,166,35,0) 78%),
+    radial-gradient(ellipse 66px 42px at 8% 44%,rgba(255,224,160,0.36) 0%,rgba(245,166,35,0.16) 55%,rgba(245,166,35,0) 78%),
+    radial-gradient(ellipse 100px 62px at 22% 52%,rgba(255,224,160,0.44) 0%,rgba(245,166,35,0.20) 55%,rgba(245,166,35,0) 78%),
+    radial-gradient(ellipse 62px 40px at 44% 46%,rgba(255,224,160,0.34) 0%,rgba(245,166,35,0.15) 55%,rgba(245,166,35,0) 78%),
+    radial-gradient(ellipse 88px 54px at 60% 58%,rgba(255,224,160,0.40) 0%,rgba(245,166,35,0.18) 55%,rgba(245,166,35,0) 78%),
+    radial-gradient(ellipse 64px 40px at 78% 52%,rgba(255,224,160,0.32) 0%,rgba(245,166,35,0.14) 55%,rgba(245,166,35,0) 78%),
+    radial-gradient(ellipse 80px 50px at 90% 66%,rgba(255,224,160,0.30) 0%,rgba(245,166,35,0.14) 55%,rgba(245,166,35,0) 78%),
+    radial-gradient(ellipse 72px 46px at 16% 74%,rgba(255,224,160,0.28) 0%,rgba(245,166,35,0.13) 55%,rgba(245,166,35,0) 78%),
+    radial-gradient(ellipse 92px 56px at 36% 82%,rgba(255,224,160,0.30) 0%,rgba(245,166,35,0.14) 55%,rgba(245,166,35,0) 78%),
+    radial-gradient(ellipse 60px 38px at 58% 78%,rgba(255,224,160,0.26) 0%,rgba(245,166,35,0.12) 55%,rgba(245,166,35,0) 78%),
+    radial-gradient(ellipse 84px 52px at 80% 84%,rgba(255,224,160,0.26) 0%,rgba(245,166,35,0.12) 55%,rgba(245,166,35,0) 78%),
+    radial-gradient(ellipse 52px 34px at 48% 66%,rgba(255,224,160,0.24) 0%,rgba(245,166,35,0.11) 55%,rgba(245,166,35,0) 78%);
+  -webkit-mask-image:radial-gradient(ellipse 88% 92% at 50% 42%,#000 42%,transparent 96%);
+          mask-image:radial-gradient(ellipse 88% 92% at 50% 42%,#000 42%,transparent 96%)}
 .dusk .inner{position:relative}
 .dusk .inner{max-width:880px;margin:0 auto;padding:56px 24px 64px}
 .dusk h2{color:var(--glow)}
