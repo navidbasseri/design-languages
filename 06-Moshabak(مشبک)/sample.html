@@ -31,11 +31,14 @@ h1,h2,h3{font-family:'Noto Naskh Arabic',serif;line-height:1.5}
 .btn-solid{background:var(--dusk);color:#fff}
 .btn-ghost{border:2px solid rgba(255,255,255,.85);color:#fff}
 /* ---------- نوار مشبک: نقش نور روی دیوار ---------- */
-.lattice{height:120px;background-color:var(--wall-deep);
-  background-image:
-    radial-gradient(ellipse 26px 16px at 50% 50%,rgba(255,217,138,.95) 0%,rgba(245,166,35,.55) 55%,rgba(245,166,35,0) 78%);
-  background-size:64px 44px;background-position:0 0}
-.lattice.offset{background-position:32px 22px}
+.light-patch{position:relative;height:190px;background:var(--wall);overflow:hidden}
+.light-patch::before{content:"";position:absolute;top:6px;right:6%;width:520px;height:180px;
+  background-image:radial-gradient(ellipse 27px 17px at 50% 50%,rgba(255,230,170,.98) 0%,rgba(245,166,35,.6) 55%,rgba(245,166,35,0) 80%);
+  background-size:66px 46px;transform:rotate(-7deg);
+  -webkit-mask-image:radial-gradient(ellipse 62% 78% at 50% 50%,#000 30%,transparent 78%);
+          mask-image:radial-gradient(ellipse 62% 78% at 50% 50%,#000 30%,transparent 78%)}
+.light-patch::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 340px 130px at 78% 42%,rgba(255,190,100,.35),rgba(255,190,100,0) 70%)}
 section{max-width:880px;margin:0 auto;padding:56px 24px 8px}
 .sec-label{color:var(--sunset);font-weight:700;font-size:14px}
 section h2{font-size:34px;margin-bottom:10px}
@@ -91,7 +94,7 @@ footer{max-width:880px;margin:0 auto;padding:36px 24px 56px;color:#6b5638;font-s
   </div>
 </header>
 
-<div class="lattice"></div>
+<div class="light-patch"></div>
 
 <section id="palette">
   <div class="sec-label">۰۱ · رنگ</div>
