@@ -61,6 +61,50 @@ section p{max-width:680px}
 .dusk .inner{position:relative}
 .dusk .inner{max-width:880px;margin:0 auto;padding:56px 24px 64px}
 .dusk h2{color:var(--glow)}
+/* ---------- اصول ---------- */
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:8px}
+.principle{background:#fbf4e6;border:1px solid #e6d3ae;border-radius:16px;padding:22px}
+.principle .no{font-family:'Noto Naskh Arabic',serif;font-size:30px;color:var(--sunset);line-height:1.2}
+.principle h3{font-size:20px;margin:4px 0 6px}
+.principle p{font-size:15px;color:#5c4630}
+/* ---------- مکان و رویداد ---------- */
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:8px}
+.place{background:#fbf4e6;border:1px solid #e6d3ae;border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(58,42,26,.08)}
+.place .art{height:130px;position:relative}
+.place .body{padding:20px 22px 22px}
+.place h3{font-size:21px;margin-bottom:4px}
+.place .meta{font-size:13px;color:var(--sunset);font-weight:700}
+.place p{font-size:15px;color:#5c4630}
+.place .go{display:inline-block;margin-top:10px;color:var(--dusk);font-weight:700;text-decoration:none}
+.art-sunset{background:linear-gradient(180deg,#7fa3c8,#f2a65a 70%,#e8762c)}
+.art-wall{background:radial-gradient(ellipse 90px 34px at 22% 30%,rgba(255,217,138,.95),transparent 70%),radial-gradient(ellipse 60px 24px at 58% 55%,rgba(255,217,138,.8),transparent 70%),radial-gradient(ellipse 44px 18px at 82% 26%,rgba(255,217,138,.65),transparent 70%),radial-gradient(ellipse 70px 26px at 40% 82%,rgba(255,217,138,.55),transparent 70%),linear-gradient(180deg,#e2d0b4,#c9a87c)}
+.art-dusk{background:radial-gradient(ellipse 110px 40px at 12% 18%,rgba(255,217,138,.9),transparent 70%),radial-gradient(ellipse 70px 26px at 34% 44%,rgba(255,217,138,.55),transparent 70%),radial-gradient(ellipse 46px 18px at 55% 68%,rgba(255,217,138,.35),transparent 70%),linear-gradient(160deg,#2c3e5d,#1c2942)}
+/* ---------- اخبار ---------- */
+.news{margin-top:8px}
+.news article{display:flex;gap:20px;padding:20px 4px;border-bottom:1px solid #e6d3ae}
+.news .date{flex:0 0 92px;color:var(--sunset);font-weight:700;font-size:14px;padding-top:4px}
+.news h3{font-size:20px;margin-bottom:4px}
+.news p{font-size:15px;color:#5c4630}
+.notice{margin-top:22px;background:#fbf4e6;border:1px solid var(--amber);border-right:6px solid var(--amber);border-radius:14px;padding:20px 22px}
+.notice h3{font-size:19px;margin-bottom:4px}
+/* ---------- مقیاس و فرم ---------- */
+.scale{background:#fbf4e6;border:1px solid #e6d3ae;border-radius:16px;padding:26px;margin-top:8px}
+.scale .row{display:flex;align-items:baseline;gap:18px;padding:10px 0;border-bottom:1px dashed #e6d3ae}
+.scale .row:last-child{border-bottom:none}
+.scale .lbl{flex:0 0 130px;font-size:13px;color:#6b5638}
+.gaps{display:flex;align-items:flex-end;gap:14px;margin-top:18px}
+.gaps div{background:var(--amber);border-radius:3px;width:34px}
+.gaps span{display:block;text-align:center;font-size:12px;color:#6b5638;margin-top:6px}
+form.sample-form{background:#fbf4e6;border:1px solid #e6d3ae;border-radius:16px;padding:26px;margin-top:8px}
+form.sample-form label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+form.sample-form input{width:100%;padding:12px 16px;border:1px solid #c9a87c;border-radius:12px;background:#fff8ea;font-family:inherit;font-size:16px;color:var(--ink)}
+form.sample-form input:focus{outline:3px solid rgba(245,166,35,.45);border-color:var(--amber)}
+form.sample-form .hint{font-size:13px;color:#6b5638;margin:6px 0 16px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-bottom:26px}
+footer h3{font-size:18px;color:var(--ink);margin-bottom:8px}
+footer a{color:#6b5638;text-decoration:none;display:block;padding:3px 0}
+@media(max-width:640px){.hero h1{font-size:44px}.news article{flex-direction:column;gap:4px}.scale .lbl{flex-basis:92px}}
+
 footer{max-width:880px;margin:0 auto;padding:36px 24px 56px;color:#6b5638;font-size:14px}
 </style>
 </head>
