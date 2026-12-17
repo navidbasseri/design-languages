@@ -52,7 +52,7 @@
     --sand-cube-edge:#A9956C; /* لبهٔ تیره‌تر مکعب — برای حجم */
     --garden:#1E5B33;         /* سبز باغ — رنگ اصلی */
     --garden-dark:#0F3D22;    /* سبز تیره */
-    --pool:#5B8A9A;            /* آبیِ حوض */
+    --pool:#5B8A9A;            /* آبیِ لهجه */
     --ink:#1A241C;            /* جوهر */
     --bg:#EFE7D3;             /* ماسهٔ روشن — پس‌زمینه */
     --surface:#FBF7EA;
@@ -125,7 +125,7 @@
   }
   nav.main a:hover{border-color:#3E6B4C;color:#fff}
   nav.main a.active{background:var(--garden);color:#fff}
-  .header-rule{height:2px;background:var(--pool)}
+  .header-rule{height:2px;background:#EFE7D3;border:2px solid #A9956C}
 
   /* ---------- بخش معرفی ---------- */
   .intro{padding:52px 0 8px}
@@ -233,7 +233,7 @@
   }
   .pond{
     width:48px;height:48px;border-radius:50%;
-    background:var(--pool);
+    background:#EFE7D3;border:2px solid #A9956C;
     border:2px solid rgba(241,234,210,.65);
     flex:0 0 auto;
   }
@@ -296,7 +296,7 @@
     background:var(--garden-dark);color:#fff;
     font-weight:900;font-size:.85rem;padding:3px 10px;line-height:1.6;
   }
-  .stage:last-child .step-no{background:var(--pool);color:#0E2A33}
+  .stage:last-child .step-no{background:#EFE7D3;border:2px solid #A9956C;color:#0E2A33}
   .stage h3{font-size:1.1rem;color:#14231A;margin-top:8px}
   .stage p{color:#43503F;font-size:.92rem;line-height:1.9}
   .stage .ic{margin-top:auto;padding-top:12px;color:var(--garden-dark)}
@@ -369,7 +369,7 @@
   .form-cell .demo.link-demo{background:var(--surface-2)}
   .form-cell .demo.pond-demo{background:var(--surface-2)}
   .form-cell .demo.pond-demo i{
-    width:52px;height:52px;border-radius:50%;background:var(--pool);display:block;
+    width:52px;height:52px;border-radius:50%;background:#EFE7D3;border:2px solid #A9956C;display:block;
   }
   .form-cell b{display:block;font-size:.95rem}
   .form-cell span{color:var(--muted);font-size:.83rem}
@@ -545,12 +545,17 @@
     <a class="brand" href="#" aria-label="مجموعهٔ نمونه">
       <span class="motif-box" aria-hidden="true">
         <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <rect x="3" y="3" width="14" height="14" fill="#D9C9A3" stroke="#A9956C" stroke-width="2"/>
-          <rect x="23" y="3" width="14" height="14" fill="#D9C9A3" stroke="#A9956C" stroke-width="2"/>
-          <rect x="3" y="23" width="14" height="14" fill="#D9C9A3" stroke="#A9956C" stroke-width="2"/>
-          <rect x="23" y="23" width="14" height="14" fill="#D9C9A3" stroke="#A9956C" stroke-width="2"/>
-          <rect x="16" y="16" width="8" height="8" fill="#1E5B33"/>
-          <circle cx="20" cy="20" r="2.4" fill="#5B8A9A"/>
+          <path d="M6 3h7l4 4v7l-4 4H6L2 14V7l4-4Z" fill="#EFE7D3" stroke="#A9956C"/>
+          <path d="M27 3h7l4 4v7l-4 4h-7l-4-4V7l4-4Z" fill="#EFE7D3" stroke="#A9956C"/>
+          <path d="M6 22h7l4 4v7l-4 4H6l-4-4v-7l4-4Z" fill="#EFE7D3" stroke="#A9956C"/>
+          <path d="M27 22h7l4 4v7l-4 4h-7l-4-4v-7l4-4Z" fill="#EFE7D3" stroke="#A9956C"/>
+          <rect x="14" y="2" width="12" height="8" fill="#D9C9A3" stroke="#A9956C"/>
+          <rect x="14" y="30" width="12" height="8" fill="#D9C9A3" stroke="#A9956C"/>
+          <rect x="2" y="14" width="8" height="12" fill="#D9C9A3" stroke="#A9956C"/>
+          <rect x="30" y="14" width="8" height="12" fill="#D9C9A3" stroke="#A9956C"/>
+          <rect x="13" y="13" width="6" height="6" fill="#1E5B33"/><rect x="21" y="13" width="6" height="6" fill="#1E5B33"/>
+          <rect x="13" y="21" width="6" height="6" fill="#1E5B33"/><rect x="21" y="21" width="6" height="6" fill="#1E5B33"/>
+          <circle cx="20" cy="20" r="1.8" fill="#EFE7D3"/>
         </svg>
       </span>
       <span>
@@ -577,7 +582,7 @@
       <h1>چهار مکعبِ مستقل، <span class="accent">یک باغ</span> در میان</h1>
       <p>
         ساختمان مرکزی مجموعهٔ نمونه، چنان‌که از آسمان دیده می‌شود، یک بنای یکپارچه نیست: چهار ساختمانِ مکعبِ جداست
-        که دو در دو چیده شده‌اند، با حاشیه‌ها و راهروهای باریک به یکدیگر پیوسته‌اند و باغی متقارن با حوضی گرد را در میان گرفته‌اند.
+        که دو در دو چیده شده‌اند، با حاشیه‌ها و راهروهای باریک به یکدیگر پیوسته‌اند و باغی متقارن با مرکزی روشن را در میان گرفته‌اند.
         چیدمان این صفحه بر همان پلان استوار است؛ چهار بلوکِ کامل و مستقل، گردِ یک مرکزِ سبز و زنده.
       </p>
       <div class="intro-actions">
@@ -775,7 +780,7 @@
     <!-- رنگ -->
     <div class="token-block">
       <h3>رنگ‌ها — برگرفته از تصویر هوایی</h3>
-      <p class="note">ماسه، رنگ سقف مکعب‌هاست؛ سبز باغ رنگ اصلی زبان است، چون باغ تنها نقطهٔ زندهٔ پلان است؛ آبیِ حوض لهجه‌ای محدود و فقط برای حوض و حالت فعال است.</p>
+      <p class="note">ماسه، رنگ سقف مکعب‌هاست؛ سبز باغ رنگ اصلی زبان است، چون باغ تنها نقطهٔ زندهٔ پلان است؛ آبیِ لهجه لهجه‌ای محدود و فقط برای حالت فعال است.</p>
       <div class="swatches">
         <div class="swatch">
           <div class="chip" style="background:#D9C9A3"></div>
@@ -791,7 +796,7 @@
         </div>
         <div class="swatch">
           <div class="chip" style="background:#5B8A9A"></div>
-          <div class="meta"><b>آبیِ حوض</b><span>تنها دایرهٔ زبان و حالت فعال</span><code class="hex">#5B8A9A</code></div>
+          <div class="meta"><b>آبیِ لهجه</b><span>رنگ حالت فعال</span><code class="hex">#5B8A9A</code></div>
         </div>
         <div class="swatch">
           <div class="chip" style="background:#1A241C"></div>
@@ -826,8 +831,8 @@
 
     <!-- فرم -->
     <div class="token-block">
-      <h3>فرم — مکعب، لبه، راهرو، حوض</h3>
-      <p class="note">زبان بر مربع‌های توپر استوار است؛ هیچ گوشه‌ای گرد نمی‌شود. هر مکعب لبه‌ای ۲ پیکسلی و تیره‌تر از بدنه دارد تا حجم آن خوانده شود، و در سراسر زبان فقط یک دایره مجاز است: حوضِ وسط باغ.</p>
+      <h3>فرم — مکعب، لبه، راهرو، مرکز باغ</h3>
+      <p class="note">زبان بر مربع‌های توپر استوار است؛ هیچ گوشه‌ای گرد نمی‌شود. هر مکعب لبه‌ای ۲ پیکسلی و تیره‌تر از بدنه دارد تا حجم آن خوانده شود، و تنها دایرهٔ زبان، مرکز روشنِ باغ است.</p>
       <div class="form-grid">
         <div class="form-cell"><div class="demo cube-demo" aria-hidden="true"></div><b>مکعبِ توپر</b><span>مربعِ پرِ ماسه‌ای — واحد اصلی زبان</span></div>
         <div class="form-cell"><div class="demo edge-demo" aria-hidden="true"></div><b>لبهٔ ۲ پیکسل</b><span>تیره‌تر از بدنه، برای نشان‌دادن حجم</span></div>
@@ -841,7 +846,7 @@
           </div>
           <b>خط اتصال</b><span>راهروی باریک میان مکعب‌ها — تحویلِ بین مرحله‌ها</span>
         </div>
-        <div class="form-cell"><div class="demo pond-demo" aria-hidden="true"><i></i></div><b>تنها دایره: حوض</b><span>مرکز باغ — آبیِ حوض، و هیچ دایرهٔ دیگری نیست</span></div>
+        <div class="form-cell"><div class="demo pond-demo" aria-hidden="true"><i></i></div><b>تنها دایره: مرکز باغ</b><span>مرکز روشن باغ، و هیچ دایرهٔ دیگری نیست</span></div>
       </div>
     </div>
 
@@ -850,27 +855,24 @@
       <h3>موتیف اصلی — پلان از بالا</h3>
       <div class="motif-grid">
         <figure class="motif-fig">
-          <svg width="230" height="230" viewBox="0 0 230 230" fill="none" role="img" aria-label="موتیف چهار مکعب: چهار مربع ماسه‌ای جدا در چیدمان دو در دو، باغ سبز مرکزی با حوض گرد، و ساختمان‌های هشت‌ضلعی در گوشه‌ها">
-            <!-- هشت‌ضلعی‌های گوشه -->
-            <path d="M14 6h14l8 8v14l-8 8H14l-8-8V14l8-8Z" fill="#EFE7D3" stroke="#A9956C" stroke-width="2"/>
-            <path d="M202 6h14l8 8v14l-8 8h-14l-8-8V14l8-8Z" fill="#EFE7D3" stroke="#A9956C" stroke-width="2" transform="translate(-12 0)"/>
-            <path d="M14 194h14l8 8v14l-8 8H14l-8-8v-14l8-8Z" fill="#EFE7D3" stroke="#A9956C" stroke-width="2"/>
-            <path d="M202 194h14l8 8v14l-8 8h-14l-8-8v-14l8-8Z" fill="#EFE7D3" stroke="#A9956C" stroke-width="2" transform="translate(-12 0)"/>
-            <!-- چهار مکعب -->
-            <rect x="34" y="34" width="66" height="66" fill="#D9C9A3" stroke="#A9956C" stroke-width="2"/>
-            <rect x="130" y="34" width="66" height="66" fill="#D9C9A3" stroke="#A9956C" stroke-width="2"/>
-            <rect x="34" y="130" width="66" height="66" fill="#D9C9A3" stroke="#A9956C" stroke-width="2"/>
-            <rect x="130" y="130" width="66" height="66" fill="#D9C9A3" stroke="#A9956C" stroke-width="2"/>
-            <!-- راهروها -->
-            <path d="M100 67h30M100 163h30M67 100v30M163 100v30" stroke="#1E5B33" stroke-width="2"/>
-            <!-- باغ مرکزی و حوض -->
-            <rect x="94" y="94" width="42" height="42" fill="#1E5B33" stroke="#0F3D22" stroke-width="2"/>
-            <circle cx="115" cy="115" r="11" fill="#5B8A9A"/>
+          <svg width="230" height="230" viewBox="0 0 230 230" fill="none" role="img" aria-label="موتیف چهار مکعب: چهار بال ماسه‌ای دور باغ سبز مرکزی چهارباغی با مرکز روشن، و ساختمان‌های هشت‌ضلعی در گوشه‌ها">
+            <path d="M34 18h34l20 20v34l-20 20H34L14 72V38l20-20Z" fill="#EFE7D3" stroke="#A9956C" stroke-width="2"/>
+            <path d="M162 18h34l20 20v34l-20 20h-34l-20-20V38l20-20Z" fill="#EFE7D3" stroke="#A9956C" stroke-width="2"/>
+            <path d="M34 138h34l20 20v34l-20 20H34l-20-20v-34l20-20Z" fill="#EFE7D3" stroke="#A9956C" stroke-width="2"/>
+            <path d="M162 138h34l20 20v34l-20 20h-34l-20-20v-34l20-20Z" fill="#EFE7D3" stroke="#A9956C" stroke-width="2"/>
+            <path d="M51 38l17 17-17 17-17-17Z M179 38l17 17-17 17-17-17Z M51 158l17 17-17 17-17-17Z M179 158l17 17-17 17-17-17Z" fill="none" stroke="#A9956C" stroke-width="2"/>
+            <rect x="78" y="18" width="74" height="44" fill="#D9C9A3" stroke="#A9956C" stroke-width="2"/>
+            <rect x="78" y="168" width="74" height="44" fill="#D9C9A3" stroke="#A9956C" stroke-width="2"/>
+            <rect x="18" y="78" width="44" height="74" fill="#D9C9A3" stroke="#A9956C" stroke-width="2"/>
+            <rect x="168" y="78" width="44" height="74" fill="#D9C9A3" stroke="#A9956C" stroke-width="2"/>
+            <rect x="70" y="70" width="42" height="42" fill="#1E5B33"/><rect x="118" y="70" width="42" height="42" fill="#1E5B33"/>
+            <rect x="70" y="118" width="42" height="42" fill="#1E5B33"/><rect x="118" y="118" width="42" height="42" fill="#1E5B33"/>
+            <circle cx="115" cy="115" r="7" fill="#EFE7D3"/><circle cx="115" cy="115" r="3" fill="#D9C9A3"/>
           </svg>
           <figcaption>خوانش پلان از تصویر هوایی: چهار مکعبِ جدا، نه یک ساختمانِ چهارقسمتی.</figcaption>
         </figure>
         <ul class="motif-rules">
-          <li><span><b>ساختار:</b> چهار مربعِ توپر و جدا از هم، در چیدمان دو در دو؛ میان آن‌ها راهروهای باریک است و در مرکز، باغی سبز با یک حوضِ گرد. این پلان، یک ساختمانِ تقسیم‌شده به چهار بخش نیست.</span></li>
+          <li><span><b>ساختار:</b> چهار مربعِ توپر و جدا از هم، در چیدمان دو در دو؛ میان آن‌ها راهروهای باریک است و در مرکز، باغی سبز چهارباغی با مرکزی روشن. این پلان، یک ساختمانِ تقسیم‌شده به چهار بخش نیست.</span></li>
           <li><span><b>معنا:</b> چهار مکعب، چهار مرحلهٔ مأموریت مجموعهٔ نمونه است — ایده، پژوهش، توسعه، محصول — و باغِ مرکز، پژوهشگر و محصول است؛ راهروها تحویلِ کار میان مرحله‌هاست.</span></li>
           <li><span><b>چیدمان صفحات:</b> شبکهٔ دو در دو از بلوک‌های توپر، پیرامون یک پنلِ سبزِ مرکزی؛ هر بلوک باید به‌تنهایی کامل و خوانا باشد، درست مانند هر مکعبِ پلان.</span></li>
           <li><span><b>تقارن:</b> تقارنِ پلان حفظ می‌شود؛ نظم و دقتِ کار علمی در خودِ هندسهٔ صفحه دیده می‌شود، نه در توضیح آن.</span></li>
@@ -882,7 +884,7 @@
     <!-- آیکون -->
     <div class="token-block">
       <h3>آیکون‌ها</h3>
-      <p class="note">آیکون‌ها خطی‌اند: ضخامت خط ۲ پیکسل، سبز، با گوشه‌های کاملاً مربع. رنگ پیش‌فرض سبز باغ است و حالت فعال با آبیِ حوض مشخص می‌شود — قاب و آیکون هر دو آبی می‌شوند.</p>
+      <p class="note">آیکون‌ها خطی‌اند: ضخامت خط ۲ پیکسل، سبز، با گوشه‌های کاملاً مربع. رنگ پیش‌فرض سبز باغ است و حالت فعال با آبیِ لهجه مشخص می‌شود — قاب و آیکون هر دو آبی می‌شوند.</p>
       <div class="icon-row">
         <div class="icon-cell">
           <span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M10 3h4M10 3v5l-4.5 9.5A2 2 0 0 0 7.3 21h9.4a2 2 0 0 0 1.8-3.5L14 8V3"/><path d="M8 15h8"/></svg></span>
@@ -1054,7 +1056,7 @@
     <div class="sec-head">
       <div>
         <h2>اعلان تأیید — «ثبت شد»</h2>
-        <p>اعلان تأیید در پایین و وسط صفحه می‌نشیند، سبز تیره است با متن سفید و علامت تأیید آبیِ حوض؛ پس از حدود سه ثانیه خودبه‌خود محو می‌شود.</p>
+        <p>اعلان تأیید در پایین و وسط صفحه می‌نشیند، سبز تیره است با متن سفید و علامت تأیید آبیِ لهجه؛ پس از حدود سه ثانیه خودبه‌خود محو می‌شود.</p>
       </div>
       <span class="sec-tag">پایین و وسط صفحه — حدود ۳ ثانیه</span>
     </div>
@@ -1074,14 +1076,19 @@
 <footer class="site">
   <div class="wrap footer-in">
     <span aria-hidden="true">
-      <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
-        <rect x="3" y="3" width="14" height="14" fill="#D9C9A3" stroke="#A9956C" stroke-width="2"/>
-        <rect x="23" y="3" width="14" height="14" fill="#D9C9A3" stroke="#A9956C" stroke-width="2"/>
-        <rect x="3" y="23" width="14" height="14" fill="#D9C9A3" stroke="#A9956C" stroke-width="2"/>
-        <rect x="23" y="23" width="14" height="14" fill="#D9C9A3" stroke="#A9956C" stroke-width="2"/>
-        <rect x="16" y="16" width="8" height="8" fill="#1E5B33"/>
-        <circle cx="20" cy="20" r="2.4" fill="#5B8A9A"/>
-      </svg>
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M6 3h7l4 4v7l-4 4H6L2 14V7l4-4Z" fill="#EFE7D3" stroke="#A9956C"/>
+          <path d="M27 3h7l4 4v7l-4 4h-7l-4-4V7l4-4Z" fill="#EFE7D3" stroke="#A9956C"/>
+          <path d="M6 22h7l4 4v7l-4 4H6l-4-4v-7l4-4Z" fill="#EFE7D3" stroke="#A9956C"/>
+          <path d="M27 22h7l4 4v7l-4 4h-7l-4-4v-7l4-4Z" fill="#EFE7D3" stroke="#A9956C"/>
+          <rect x="14" y="2" width="12" height="8" fill="#D9C9A3" stroke="#A9956C"/>
+          <rect x="14" y="30" width="12" height="8" fill="#D9C9A3" stroke="#A9956C"/>
+          <rect x="2" y="14" width="8" height="12" fill="#D9C9A3" stroke="#A9956C"/>
+          <rect x="30" y="14" width="8" height="12" fill="#D9C9A3" stroke="#A9956C"/>
+          <rect x="13" y="13" width="6" height="6" fill="#1E5B33"/><rect x="21" y="13" width="6" height="6" fill="#1E5B33"/>
+          <rect x="13" y="21" width="6" height="6" fill="#1E5B33"/><rect x="21" y="21" width="6" height="6" fill="#1E5B33"/>
+          <circle cx="20" cy="20" r="1.8" fill="#EFE7D3"/>
+        </svg>
     </span>
     <p>مجموعهٔ نمونه — نمونهٔ سربرگ و بخش معرفی تارنمای مجموعهٔ نمونه با زبان طراحی «چهار مکعب».</p>
   </div>
